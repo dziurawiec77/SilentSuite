@@ -1,0 +1,9 @@
+-keep class com.silentsuite.silentnews.Main { *; }
+-dontwarn org.jetbrains.annotations.**
+-dontwarn org.jspecify.annotations.**
+-dontwarn javax.annotation.**
+-keep class com.silentsuite.silentnews.Refresh { *; }
+-keep class org.jsoup.nodes.Entities* { *; }
+-keep class com.silentsuite.silentnews.FeedsKt { *; }
+-keep class com.silentsuite.silentnews.Feed { *; }
+-keep class com.silentsuite.silentnews.Story { *; }

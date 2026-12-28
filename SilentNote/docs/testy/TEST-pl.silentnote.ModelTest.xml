@@ -1,0 +1,15 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="pl.silentnote.ModelTest" tests="9" skipped="0" failures="0" errors="0" timestamp="2026-12-28T12:16:05.759Z" time="1.244">
+  <properties />
+  <testcase name="failedTransactionRollsBackAndDoesNotScheduleAnotherWrite" classname="pl.silentnote.ModelTest" time="0.294" />
+  <testcase name="lockFlushesBeforeClosingAndCancelsNavigation" classname="pl.silentnote.ModelTest" time="0.142" />
+  <testcase name="debounceAndManualSaveJoin" classname="pl.silentnote.ModelTest" time="0.139" />
+  <testcase name="staleSaveNeverCompletesNewerEdit" classname="pl.silentnote.ModelTest" time="0.133" />
+  <testcase name="failedSaveKeepsDraftAndRetryWorks" classname="pl.silentnote.ModelTest" time="0.192" />
+  <testcase name="lockReportsDiskFailure" classname="pl.silentnote.ModelTest" time="0.118" />
+  <testcase name="ignoresLateResultAndClosesUnusedVault" classname="pl.silentnote.ModelTest" time="0.107" />
+  <testcase name="lockInsideDebounceSavesLatest" classname="pl.silentnote.ModelTest" time="0.077" />
+  <testcase name="invalidStorePathDoesNotLookEmpty" classname="pl.silentnote.ModelTest" time="0.042" />
+  <system-out />
+  <system-err />
+</testsuite>

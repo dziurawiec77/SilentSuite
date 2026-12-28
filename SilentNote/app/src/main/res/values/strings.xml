@@ -1,0 +1,6 @@
+<resources>
+    <string name="pin">Przypnij na górze</string>
+    <string name="character_count">Znaki: %1$d</string>
+    <string name="password_hint">Hasło</string>
+    <string name="app_author">Made by Maxi and Dżipiti Kapela</string>
+</resources>

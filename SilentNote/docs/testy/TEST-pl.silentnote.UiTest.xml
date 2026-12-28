@@ -1,0 +1,60 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="pl.silentnote.UiTest" tests="27" skipped="0" failures="0" errors="0" timestamp="2026-12-28T12:16:07.522Z" time="55.274">
+  <properties />
+  <testcase name="failedWriteLeavesEditorOpen[33]" classname="pl.silentnote.UiTest" time="7.509" />
+  <testcase name="staleSearchAndPickerDoNotReopenAfterLock[33]" classname="pl.silentnote.UiTest" time="1.843" />
+  <testcase name="firstLaunchRestoreAndCancel[33]" classname="pl.silentnote.UiTest" time="0.931" />
+  <testcase name="importIsVerifiedAndRequiresConfirmation[33]" classname="pl.silentnote.UiTest" time="1.065" />
+  <testcase name="exportReadsBackBytes[33]" classname="pl.silentnote.UiTest" time="0.691" />
+  <testcase name="fullNotebookBlocksOversizedReplacementWithoutLosingOldText[33]" classname="pl.silentnote.UiTest" time="1.343" />
+  <testcase name="settingsAndPasswordChange[33]" classname="pl.silentnote.UiTest" time="1.2" />
+  <testcase name="lockOnBackgroundAndTimeoutPreservesEdit[33]" classname="pl.silentnote.UiTest" time="0.782" />
+  <testcase name="gateEditPinSearchTrashRestoreAndDelete[33]" classname="pl.silentnote.UiTest" time="1.449" />
+  <testcase name="failedWriteLeavesEditorOpen[35]" classname="pl.silentnote.UiTest" time="7.591" />
+  <testcase name="staleSearchAndPickerDoNotReopenAfterLock[35]" classname="pl.silentnote.UiTest" time="1.104" />
+  <testcase name="firstLaunchRestoreAndCancel[35]" classname="pl.silentnote.UiTest" time="0.711" />
+  <testcase name="importIsVerifiedAndRequiresConfirmation[35]" classname="pl.silentnote.UiTest" time="1.046" />
+  <testcase name="exportReadsBackBytes[35]" classname="pl.silentnote.UiTest" time="0.88" />
+  <testcase name="fullNotebookBlocksOversizedReplacementWithoutLosingOldText[35]" classname="pl.silentnote.UiTest" time="1.093" />
+  <testcase name="settingsAndPasswordChange[35]" classname="pl.silentnote.UiTest" time="1.468" />
+  <testcase name="lockOnBackgroundAndTimeoutPreservesEdit[35]" classname="pl.silentnote.UiTest" time="0.717" />
+  <testcase name="gateEditPinSearchTrashRestoreAndDelete[35]" classname="pl.silentnote.UiTest" time="2.479" />
+  <testcase name="failedWriteLeavesEditorOpen" classname="pl.silentnote.UiTest" time="9.838" />
+  <testcase name="staleSearchAndPickerDoNotReopenAfterLock" classname="pl.silentnote.UiTest" time="2.96" />
+  <testcase name="firstLaunchRestoreAndCancel" classname="pl.silentnote.UiTest" time="1.217" />
+  <testcase name="importIsVerifiedAndRequiresConfirmation" classname="pl.silentnote.UiTest" time="1.299" />
+  <testcase name="exportReadsBackBytes" classname="pl.silentnote.UiTest" time="0.651" />
+  <testcase name="fullNotebookBlocksOversizedReplacementWithoutLosingOldText" classname="pl.silentnote.UiTest" time="0.958" />
+  <testcase name="settingsAndPasswordChange" classname="pl.silentnote.UiTest" time="1.499" />
+  <testcase name="lockOnBackgroundAndTimeoutPreservesEdit" classname="pl.silentnote.UiTest" time="0.799" />
+  <testcase name="gateEditPinSearchTrashRestoreAndDelete" classname="pl.silentnote.UiTest" time="1.97" />
+  <system-out />
+  <system-err>Invalid ID 0x00000000.
+Invalid ID 0x00000000.
+Invalid ID 0x00000000.
+Invalid ID 0x00000000.
+Invalid ID 0x00000000.
+Invalid ID 0x00000000.
+Invalid ID 0x00000000.
+Invalid ID 0x00000000.
+Invalid ID 0x00000000.
+Invalid ID 0x00000000.
+Invalid ID 0x00000000.
+Invalid ID 0x00000000.
+Invalid ID 0x00000000.
+Invalid ID 0x00000000.
+Invalid ID 0x00000000.
+Invalid ID 0x00000000.
+Invalid ID 0x00000000.
+Invalid ID 0x00000000.
+Invalid ID 0x00000000.
+Invalid ID 0x00000000.
+Invalid ID 0x00000000.
+Invalid ID 0x00000000.
+Invalid ID 0x00000000.
+Invalid ID 0x00000000.
+Invalid ID 0x00000000.
+Invalid ID 0x00000000.
+Invalid ID 0x00000000.
+</system-err>
+</testsuite>

@@ -1,0 +1,17 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="pl.silentnote.BookTest" tests="11" skipped="0" failures="0" errors="0" timestamp="2026-12-28T12:16:03.604Z" time="2.128">
+  <properties />
+  <testcase name="malformedRecordsRejected" classname="pl.silentnote.BookTest" time="0.036" />
+  <testcase name="exactLimitAndOneByteTooMany" classname="pl.silentnote.BookTest" time="1.482" />
+  <testcase name="olderSupplementaryPasswordStillOpens" classname="pl.silentnote.BookTest" time="0.185" />
+  <testcase name="inputBudgetAndSurrogatePairs" classname="pl.silentnote.BookTest" time="0.001" />
+  <testcase name="capacityCountsTrashAndMetadata" classname="pl.silentnote.BookTest" time="0.001" />
+  <testcase name="pinAndSortWithinFilter" classname="pl.silentnote.BookTest" time="0.013" />
+  <testcase name="newPasswordCountsCodePoints" classname="pl.silentnote.BookTest" time="0.0" />
+  <testcase name="invalidSettingsAndCounts" classname="pl.silentnote.BookTest" time="0.011" />
+  <testcase name="streamsCloseEvenOnFailure" classname="pl.silentnote.BookTest" time="0.089" />
+  <testcase name="backupFrom110" classname="pl.silentnote.BookTest" time="0.198" />
+  <testcase name="randomizedUtf8ByteCounts" classname="pl.silentnote.BookTest" time="0.106" />
+  <system-out />
+  <system-err />
+</testsuite>

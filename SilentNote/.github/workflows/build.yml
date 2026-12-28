@@ -1,0 +1,56 @@
+name: Debug
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  emulator:
+    strategy:
+      fail-fast: false
+      matrix:
+        api: [33, 35, 36]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: bash ci/setup.sh
+      - run: bash ci/probe.sh debug ${{ matrix.api }}
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: probe-${{ matrix.api }}
+          path: probe.txt
+  build:
+    needs: emulator
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: bash ci/setup.sh
+      - run: ./gradlew testDebugUnitTest lintDebug assembleDebug
+      - name: Testy ekranów na API 33, 35 i 36
+        run: ./gradlew -Pandroid.useAndroidX=true -PuiTests -PuiJavaHome="$JAVA_HOME_21_X64" testDebugUnitTest
+      - run: ./gradlew :app:dependencies --configuration debugRuntimeClasspath > dependencies.txt
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: diagnostics
+          path: |
+            app/build/reports/
+            dependencies.txt
+      - run: |
+          cp app/build/outputs/apk/debug/app-debug.apk SilentNote-${{ env.SN_VERSION }}-debug.apk
+          python3 ci/check.py SilentNote-${{ env.SN_VERSION }}-debug.apk debug
+          sha256sum SilentNote-${{ env.SN_VERSION }}-debug.apk > SilentNote-${{ env.SN_VERSION }}-debug.apk.sha256
+          echo "SHORT=${GITHUB_SHA:0:10}" >> "$GITHUB_ENV"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: SilentNote-${{ env.SN_VERSION }}-debug-${{ env.SHORT }}
+          path: SilentNote-${{ env.SN_VERSION }}-debug.apk*
+          if-no-files-found: error

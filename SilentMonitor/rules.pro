@@ -1,0 +1,5 @@
+-keep class com.silentsuite.silentmonitor.Main { *; }
+-dontwarn org.jetbrains.annotations.**
+-dontwarn org.jspecify.annotations.**
+-dontwarn javax.annotation.**
+-keep class com.silentsuite.silentmonitor.MetricsKt { *; }

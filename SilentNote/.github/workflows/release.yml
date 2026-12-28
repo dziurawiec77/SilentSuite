@@ -1,0 +1,81 @@
+name: Release
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  emulator:
+    if: github.ref_protected && github.ref == 'refs/heads/main'
+    strategy:
+      fail-fast: false
+      matrix:
+        api: [33, 35, 36]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: bash ci/setup.sh
+      - run: bash ci/probe.sh release ${{ matrix.api }}
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: probe-${{ matrix.api }}
+          path: probe.txt
+  build:
+    needs: emulator
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: bash ci/setup.sh
+      - run: ./gradlew testDebugUnitTest lintRelease assembleRelease
+      - name: Testy ekranów na API 33, 35 i 36
+        run: ./gradlew -Pandroid.useAndroidX=true -PuiTests -PuiJavaHome="$JAVA_HOME_21_X64" testDebugUnitTest
+      - run: ./gradlew :app:dependencies --configuration releaseRuntimeClasspath > dependencies.txt
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: diagnostics
+          path: |
+            app/build/reports/
+            dependencies.txt
+      - run: python3 ci/check.py app/build/outputs/apk/release/app-release-unsigned.apk unsigned
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: unsigned
+          path: app/build/outputs/apk/release/app-release-unsigned.apk
+          if-no-files-found: error
+          retention-days: 1
+  sign:
+    needs: build
+    environment: release
+    if: github.ref_protected && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: bash ci/setup.sh
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: unsigned
+          path: unsigned
+      - run: bash ci/sign.sh
+        env:
+          CERT_SHA256: ${{ vars.CERT_SHA256 }}
+          SIGNING_KEYSTORE_BASE64: ${{ secrets.SIGNING_KEYSTORE_BASE64 }}
+          SIGNING_STORE_PASSWORD: ${{ secrets.SIGNING_STORE_PASSWORD }}
+          SIGNING_KEY_ALIAS: ${{ secrets.SIGNING_KEY_ALIAS }}
+          SIGNING_KEY_PASSWORD: ${{ secrets.SIGNING_KEY_PASSWORD }}
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: SilentNote-${{ env.SN_VERSION }}-release
+          path: |
+            SilentNote-${{ env.SN_VERSION }}-release.apk
+            SilentNote-${{ env.SN_VERSION }}-release.apk.sha256
+          if-no-files-found: error

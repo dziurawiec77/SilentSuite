@@ -1,0 +1,9 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="pl.silentnote.SearchTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-12-28T12:16:07.005Z" time="0.106">
+  <properties />
+  <testcase name="longNearMatchAcrossFullBook" classname="pl.silentnote.SearchTest" time="0.044" />
+  <testcase name="caseInsensitiveWithEmojiAndRepeatingPrefixes" classname="pl.silentnote.SearchTest" time="0.002" />
+  <testcase name="randomizedComparisonWithStringContains" classname="pl.silentnote.SearchTest" time="0.059" />
+  <system-out />
+  <system-err />
+</testsuite>

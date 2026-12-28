@@ -1,0 +1,13 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="pl.silentnote.VaultTest" tests="7" skipped="0" failures="0" errors="0" timestamp="2026-12-28T12:17:02.800Z" time="1.451">
+  <properties />
+  <testcase name="interrupted" classname="pl.silentnote.VaultTest" time="0.502" />
+  <testcase name="limits" classname="pl.silentnote.VaultTest" time="0.111" />
+  <testcase name="filters" classname="pl.silentnote.VaultTest" time="0.006" />
+  <testcase name="metadataAndDisk" classname="pl.silentnote.VaultTest" time="0.141" />
+  <testcase name="backupFrom04" classname="pl.silentnote.VaultTest" time="0.101" />
+  <testcase name="roundtrip" classname="pl.silentnote.VaultTest" time="0.129" />
+  <testcase name="invalidInput" classname="pl.silentnote.VaultTest" time="0.452" />
+  <system-out />
+  <system-err />
+</testsuite>

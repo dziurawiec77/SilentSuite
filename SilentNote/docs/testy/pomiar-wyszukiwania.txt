@@ -1,0 +1,12 @@
+OK legacy write
+OK legacy read
+OK modern write
+OK modern read
+BEFORE
+Q length 8, matches 0, time 146.4 ms
+Q length 2, matches 0, time 79.3 ms
+Q length 256, matches 0, time 1653.8 ms
+AFTER
+Q length 8, matches 0, time 152.4 ms
+Q length 2, matches 0, time 71.7 ms
+Q length 256, matches 0, time 103.4 ms
