@@ -1,0 +1,35 @@
+name: Publish signed APKs
+on:
+  push:
+    branches: [release-artifacts]
+    paths: ['release-assets/**']
+permissions:
+  contents: write
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/release-artifacts'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Verify and publish APKs
+        working-directory: release-assets
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          sha256sum -c SHA256SUMS.txt
+          publish() {
+            local tag="$1" title="$2" apk="$3" notes="$4"
+            shift 4
+            if gh release view "$tag" >/dev/null 2>&1; then
+              echo "Release $tag already exists; refusing to overwrite." >&2
+              exit 1
+            fi
+            gh release create "$tag" "$apk" "$apk.sha256" --title "$title" --notes-file "$notes" --target f877af3fa4f439cf9bc233a8ab788862a58ecc4d "$@"
+          }
+          publish SilentNote-v1.2.0 'SilentNote 1.2.0' SilentNote-1.2.0.apk SilentNote.md
+          publish SilentMonitor-v1.0-alpha2 'SilentMonitor 1.0-alpha2' SilentMonitor-1.0-alpha2.apk SilentMonitor.md --prerelease
+          publish SilentNews-v1.0-alpha2 'SilentNews 1.0-alpha2' SilentNews-1.0-alpha2.apk SilentNews.md --prerelease
