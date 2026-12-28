@@ -8,9 +8,13 @@ Rodzina niezależnych aplikacji na Androida, rozwijana hobbystycznie. Każda apl
 
 | Aplikacja | Wersja | Android | Opis |
 | --- | --- | --- | --- |
-| [SilentNote](SilentNote/) | 1.2.0 | 13+ | Lokalny szyfrowany notes z folderami, wyszukiwaniem i kopiami .snote. Oficjalna wersja; publiczny APK do ponownego zbudowania i podpisania. |
-| [SilentMonitor](SilentMonitor/) | 1.0-alpha2 | 12+ | Lokalne informacje o urządzeniu, baterii i narzędzia diagnostyczne. Wydanie alfa po audycie. |
-| [SilentNews](SilentNews/) | 1.0-alpha2 | 12+ | Czytnik RSS/Atom, ręczne pobieranie, zakładki i przenośne listy OPML. Wydanie alfa po audycie. |
+| [SilentNote](SilentNote/) | 1.2.0 | 13+ | Lokalny szyfrowany notes z folderami, wyszukiwaniem i kopiami .snote. Oficjalna wersja. [Pobierz podpisany APK](https://github.com/dziurawiec77/SilentSuite/releases/tag/SilentNote-v1.2.0). |
+| [SilentMonitor](SilentMonitor/) | 1.0-alpha2 | 12+ | Lokalne informacje o urządzeniu, baterii i narzędzia diagnostyczne. Wydanie alfa po audycie. [Pobierz podpisany APK](https://github.com/dziurawiec77/SilentSuite/releases/tag/SilentMonitor-v1.0-alpha2). |
+| [SilentNews](SilentNews/) | 1.0-alpha2 | 12+ | Czytnik RSS/Atom, ręczne pobieranie, zakładki i przenośne listy OPML. Wydanie alfa po audycie. [Pobierz podpisany APK](https://github.com/dziurawiec77/SilentSuite/releases/tag/SilentNews-v1.0-alpha2). |
+
+**[Wszystkie wydania (Releases)](https://github.com/dziurawiec77/SilentSuite/releases)**
+
+Pobierz APK i zainstaluj. Klucz prywatny nie jest potrzebny na telefonie. Przy migracji z wersji testowej najpierw zabezpiecz dane; kolejne aktualizacje zachowują dane pod warunkiem zgodnego podpisu i identyfikatora oraz wyższego kodu wersji.
 
 ## Kolejne aplikacje
 

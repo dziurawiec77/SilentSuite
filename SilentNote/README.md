@@ -2,6 +2,8 @@
 
 **Made by Maxi and Dżipiti Kapela**
 
+[Pobierz podpisany APK w Releases](https://github.com/dziurawiec77/SilentSuite/releases/tag/SilentNote-v1.2.0).
+
 Polski notes na Androida 13 i nowsze wersje. Zapisuje notatki w zaszyfrowanym pliku na urządzeniu. Nie wymaga konta, dostępu do internetu ani zgody na odczyt pamięci całego telefonu.
 
 ![Wizualizacja dwóch motywów z przykładowymi notatkami](docs/motywy.png)

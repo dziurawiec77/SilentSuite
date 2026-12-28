@@ -2,6 +2,8 @@
 
 **Made by Maxi and Dżipiti Kapela**
 
+[Pobierz podpisany APK w Releases](https://github.com/dziurawiec77/SilentSuite/releases/tag/SilentMonitor-v1.0-alpha2).
+
 Lokalne pomiary urządzenia i narzędzia diagnostyczne. Brak uprawnienia INTERNET.
 
 Pulpit, sprzęt, bateria i narzędzia. Pomiary 1, 2 lub 5 s; 360 w aktywnej sesji, 1800 w zapisanej historii. Błędne wiersze CSV są pomijane, zachowywana jest poprawna część oraz kopia uszkodzonego pliku przy pierwszym doprowadzeniu historii do poprawnego stanu. Historia nie jest szyfrowana aplikacyjnie. Raport uproszczony jest domyślny; szczegółowy świadomie dodaje dane urządzenia. Moc jest szacunkiem netto po stronie baterii, a nie mocą ładowarki.

@@ -2,6 +2,8 @@
 
 **Made by Maxi and Dżipiti Kapela**
 
+[Pobierz podpisany APK w Releases](https://github.com/dziurawiec77/SilentSuite/releases/tag/SilentNews-v1.0-alpha2).
+
 Czytnik RSS/Atom, ręczne pobieranie domyślnie, miniatury domyślnie wyłączone.
 
 Zakładki odrębnych GUID pozostają rozdzielone. Aktualizuje się schemat SQLite v1→v2 bez usuwania zapisanego artykułu. Adres Niebezpiecznika wskazuje bezpośrednio HTTPS FeedBurner (dostawca zewnętrzny). OPML jest jawnym XML z adresami; pozwala zachować stan aktywności i gwiazdki dzięki atrybutom SilentNews, importuje do 300 wpisów i nie zawiera artykułów. Znaczniki wygasłych wpisów: 90 dni, do 50 000. Strony listy: 25 grup, do 100 publikacji w grupie (wyłącz grupowanie, aby zobaczyć wszystkie).
