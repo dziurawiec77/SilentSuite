@@ -1,0 +1,7 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="pl.silentgallery.beta1" android:versionCode="5" android:versionName="1.0-beta1">
+ <uses-sdk android:minSdkVersion="31" android:targetSdkVersion="37"/>
+ <application android:enableOnBackInvokedCallback="true" android:allowBackup="false" android:usesCleartextTraffic="false" android:icon="@drawable/logo" android:label="SilentGallery β1" android:theme="@android:style/Theme.Material.NoActionBar">
+ <activity android:name="pl.silentgallery.test.Main" android:configChanges="orientation|screenSize|keyboardHidden|smallestScreenSize" android:launchMode="singleTask" android:exported="true" android:excludeFromRecents="true" android:windowSoftInputMode="adjustResize">
+ <intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter>
+ </activity></application>
+</manifest>

@@ -1,0 +1,7 @@
+    topResumedActivity=ActivityRecord{e6c6a4d u0 com.android.documentsui/.picker.PickActivity t11}
+      resultTo=ActivityRecord{a2dc85c u0 pl.silentgallery.beta1/pl.silentgallery.test.Main t11} resultWho=null resultCode=1
+  mCurrentFocus=Window{bf2256e u0 Application Not Responding: com.android.systemui}
+  mFocusedApp=ActivityRecord{e6c6a4d u0 com.android.documentsui/.picker.PickActivity t11}
+
+Test operator selected Wait for com.android.systemui via adb shell input tap 160 473.
+This dismissed the emulator system warning only.

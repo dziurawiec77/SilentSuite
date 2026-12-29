@@ -1,0 +1,75 @@
+AOSP x86_64 API 37
+Android API 37
+Android/sdk_phone64_x86_64/emu64x:17/CE2A.260420.051.A3/16571990:userdebug/test-keys
+22:58:16 UTC waiting for full boot (1)
+23:00:55 UTC waiting for full boot (11)
+23:03:36 UTC waiting for full boot (21)
+sys.boot_completed=1
+7ecac71c59b13b8cb9796679b6c5f3dc7c2a64f08ef4a325658de2524cd32ec3  SilentGallery-1.0-beta1.apk
+4429c358b47bb9383353f1317933aeda2732b6bd40b8e3d539ef19b49d2d6a5b  device/check.apk
+Installing SilentGallery
+SilentGallery-1.0-beta1.apk: 1 file pushed, 0 skipped. 11.0 MB/s (94694 bytes in 0.008s)
+Performing Push Install
+Success
+Installing test
+device/check.apk: 1 file pushed, 0 skipped. 51.5 MB/s (279073 bytes in 0.005s)
+Performing Push Install
+Success
+Restarting instrumentation on the same installation after activity recreation, no data reset
+API check
+37
+Starting instrumentation
+INSTRUMENTATION_RESULT: result=PASS SG
+INSTRUMENTATION_CODE: -1
+--------- beginning of main
+12-28 23:58:11.169  2101  2134 I SGTEST  : PASS Utwórz
+12-29 00:19:09.985  2895  2910 I SGTEST  : PASS Utwórz
+12-29 00:19:26.924  2895  2910 I SGTEST  : PASS Notatki
+12-29 00:19:27.084  2895  2910 I SGTEST  : PASS ＋  Nowa notatka
+12-29 00:19:27.106  2895  2910 I SGTEST  : PASS Nowa notatka
+12-29 00:19:27.651  2895  2910 I SGTEST  : PASS Próba
+12-29 00:19:27.651  2895  2910 I SGTEST  : Łódź 123
+12-29 00:19:27.670  2895  2910 I SGTEST  : PASS Edytuj notatkę
+12-29 00:19:28.227  2895  2910 I SGTEST  : PASS Próba
+12-29 00:19:28.227  2895  2910 I SGTEST  : Zmiana
+12-29 00:19:28.264  2895  2910 I SGTEST  : PASS Odblokuj
+12-29 00:19:41.667  2895  2910 I SGTEST  : PASS Notatki
+12-29 00:19:41.693  2895  2910 I SGTEST  : PASS Próba
+12-29 00:19:41.693  2895  2910 I SGTEST  : Zmiana
+12-29 00:19:41.702  2895  2910 I SGTEST  : PASS Usuń notatkę
+12-29 00:19:41.718  2895  2910 I SGTEST  : PASS Tak, usuń
+12-29 00:19:42.248  2895  2910 I SGTEST  : PASS Tu pojawią się Twoje zaszyfrowane notatki.
+12-29 00:19:42.266  2895  2910 I SGTEST  : PASS Sortuj  ·  Najnowszy import
+12-29 00:19:42.296  2895  2910 I SGTEST  : PASS Nazwa A–Z
+12-29 00:19:42.320  2895  2910 I SGTEST  : PASS Sortuj  ·  Nazwa A–Z
+12-29 00:19:42.362  2895  2910 I SGTEST  : PASS Usuń oryginały po imporcie  ·  Nie
+12-29 00:19:42.424  2895  2910 I SGTEST  : PASS Usuń oryginały po imporcie  ·  Tak
+12-29 00:19:42.449  2895  2910 I SGTEST  : PASS Usuń oryginały po imporcie  ·  Nie
+12-29 00:19:42.747  2895  2910 I SGTEST  : PASS Wszystkie zdjęcia
+12-29 00:19:43.273  2895  2910 I SGTEST  : PASS SG-A.jpg
+12-29 00:19:43.286  2895  2910 I SGTEST  : PASS 1 / 2
+12-29 00:19:43.295  2895  2895 I SGTEST  : PASS pinch
+12-29 00:19:43.299  2895  2895 I SGTEST  : Double tap after zoom
+12-29 00:19:43.299  2895  2895 I SGTEST  : PASS fit before swipe
+12-29 00:19:43.346  2895  2910 I SGTEST  : PASS 2 / 2
+12-29 00:19:43.362  2895  2910 I SGTEST  : PASS Informacje o zdjęciu
+12-29 00:19:43.365  2895  2910 I SGTEST  : PASS EXIF
+12-29 00:19:43.385  2895  2910 I SGTEST  : PASS ‹   Wróć
+12-29 00:19:43.437  2895  2910 I SGTEST  : PASS ‹  Wróć
+12-29 00:19:43.573  2895  2910 I SGTEST  : PASS Zablokuj
+12-29 00:19:43.600  2895  2910 I SGTEST  : PASS Odblokuj
+12-29 00:19:52.054  2895  2910 I SGTEST  : PASS Ustawienia
+12-29 00:19:52.097  2895  2910 I SGTEST  : PASS Motyw  ·  Systemowy
+12-29 00:19:52.123  2895  2910 I SGTEST  : PASS Ustawienia
+12-29 00:19:52.140  2895  2910 I SGTEST  : PASS Motyw  ·  Jasny
+12-29 00:19:52.205  2895  2910 I SGTEST  : PASS Zablokuj
+12-29 00:19:52.213  2895  2910 I SGTEST  : PASS Motyw  ·  Ciemny
+12-29 00:19:52.226  2895  2910 I SGTEST  : PASS Odblokuj
+12-29 00:20:00.049  2895  2910 I SGTEST  : PASS Ustawienia
+12-29 00:20:00.074  2895  2910 I SGTEST  : PASS Zmień hasło
+12-29 00:20:00.119  2895  2910 I SGTEST  : PASS Zapisz nowe hasło
+12-29 00:20:14.228  2895  2910 I SGTEST  : PASS Odblokuj
+12-29 00:20:21.472  2895  2910 I SGTEST  : PASS SG-A.jpg
+12-29 00:20:21.473  2895  2910 I SGTEST  : PASS SG-B.jpg
+12-29 00:20:21.487  2895  2910 I SGTEST  : PASS Zablokuj
+exit=0

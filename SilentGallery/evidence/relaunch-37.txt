@@ -1,0 +1,32 @@
+API 37. Test activity lifecycle before the controlled stop.
+I/wm_create_activity(  644): [0,187908551,8,pl.silentgallery.beta1/pl.silentgallery.test.Main,android.intent.action.MAIN,NULL,NULL,276824064]
+I/wm_restart_activity(  644): [0,187908551,8,pl.silentgallery.beta1/pl.silentgallery.test.Main]
+I/wm_set_resumed_activity(  644): [0,pl.silentgallery.beta1/pl.silentgallery.test.Main,realStartActivityLocked - onActivityStateChanged]
+I/wm_on_create_called( 2101): [187908551,pl.silentgallery.test.Main,performCreate,740]
+I/wm_on_start_called( 2101): [187908551,pl.silentgallery.test.Main,handleStartActivity,0]
+I/wm_on_resume_called( 2101): [187908551,pl.silentgallery.test.Main,RESUME_ACTIVITY,0]
+I/wm_on_top_resumed_gained_called( 2101): [187908551,pl.silentgallery.test.Main,topStateChangedWhenResumed]
+I/wm_activity_launch_time(  644): [0,187908551,pl.silentgallery.beta1/pl.silentgallery.test.Main,3196]
+I/wm_relaunch_resume_activity(  644): [0,187908551,8,pl.silentgallery.beta1/pl.silentgallery.test.Main,80000000]
+I/wm_on_top_resumed_lost_called( 2101): [187908551,pl.silentgallery.test.Main,pausing]
+I/wm_on_paused_called( 2101): [187908551,pl.silentgallery.test.Main,performPause,535]
+I/wm_on_stop_called( 2101): [187908551,pl.silentgallery.test.Main,handleRelaunchActivity,27]
+I/wm_on_destroy_called( 2101): [187908551,pl.silentgallery.test.Main,performDestroy,1652]
+I/wm_on_create_called( 2101): [187908551,pl.silentgallery.test.Main,performCreate,524]
+I/wm_on_start_called( 2101): [187908551,pl.silentgallery.test.Main,handleStartActivity,0]
+I/wm_on_resume_called( 2101): [187908551,pl.silentgallery.test.Main,RESUME_ACTIVITY,0]
+I/wm_on_top_resumed_gained_called( 2101): [187908551,pl.silentgallery.test.Main,topWhenResuming]
+Top activity after relaunch, selected lines
+  ACTIVITY pl.silentgallery.beta1/pl.silentgallery.test.Main b3341c7 pid=2101 userId=0 uid=10156 displayId=0(type=INTERNAL)
+      mResumed=true mStopped=false mFinished=false
+                  android.widget.EditText{d0c73fd VFED..CL. ........ 22,320-458,389 aid=1073741824}
+                  android.widget.EditText{c52a8f2 VFED..CL. ........ 22,401-458,470 aid=1073741825}
+  mWakefulness=Awake
+The runner kept the first Activity reference. Explicit force-stop of the synthetic test followed.
+force-stop synthetic test result=0
+Starting instrumentation
+INSTRUMENTATION_RESULT: shortMsg=Process crashed.
+INSTRUMENTATION_CODE: 0
+--------- beginning of main
+12-28 23:58:11.169  2101  2134 I SGTEST  : PASS Utwórz
+exit=0

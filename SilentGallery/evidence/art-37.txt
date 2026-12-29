@@ -1,0 +1,7 @@
+out/art/classes.dex: 1 file pushed, 0 skipped. 8.6 MB/s (51232 bytes in 0.006s)
+tests/alpha4-sample.sg: 1 file pushed, 0 skipped. 3.8 MB/s (2159 bytes in 0.001s)
+robolectric/test.jpg: 1 file pushed, 0 skipped. 107.9 MB/s (1793 bytes in 0.000s)
+3 files pushed, 0 skipped. 0.0 MB/s (55184 bytes in 5.831s)
+Android API 37 ART
+PASS alpha4 restore on ART
+PASS Android ART note, album, JPEG export, byte-identical backup

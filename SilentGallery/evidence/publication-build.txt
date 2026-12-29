@@ -1,0 +1,23 @@
+src/Main.kt:67:38: warning: 'fun setDecorFitsSystemWindows(p0: Boolean): Unit' is deprecated. Deprecated in Java.
+  if(Build.VERSION.SDK_INT<35)window.setDecorFitsSystemWindows(false)
+                                     ^^^^^^^^^^^^^^^^^^^^^^^^^
+Warning: Resource 'META-INF/versions/9/module-info.class' already exists.
+Verifies
+Verified using v1 scheme (JAR signing): false
+Verified using v2 scheme (APK Signature Scheme v2): false
+Verified using v3 scheme (APK Signature Scheme v3): true
+Verified using v3.1 scheme (APK Signature Scheme v3.1): false
+Verified using v3.2 scheme (APK Signature Scheme v3.2): false
+Verified using v4 scheme (APK Signature Scheme v4): false
+Verified for SourceStamp: false
+Number of signers: 1
+V3.0 Signer: certificate DN: CN=SilentGallery Release, O=Maxi and Dzipiti Kapela
+V3.0 Signer: certificate SHA-256 digest: f66d3747792f50b1af12f754577fd217ae78e854a7ff2f3397ae3a6847f984a1
+V3.0 Signer: certificate SHA-1 digest: 6c3c91230ab8b71131bd78d10bb10b4955ddd058
+V3.0 Signer: certificate MD5 digest: 06a90fcd6bf672154ced286977dcd331
+V3.0 Signer: key algorithm: RSA
+V3.0 Signer: key size (bits): 3072
+V3.0 Signer: public key SHA-256 digest: 9b4d35703be496cd36b7c41182b9e25a7472fe3de68c64b1875d2d9cc18214ac
+V3.0 Signer: public key SHA-1 digest: 87f291318df2844589dc91d36ed39c62146b0b39
+V3.0 Signer: public key MD5 digest: 3144750498fbc513cc908917fec487e6
+package: pl.silentgallery.beta1

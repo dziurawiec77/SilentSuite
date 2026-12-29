@@ -1,0 +1,2 @@
+REMOVE: success=true, entryPresent=false, pathExists=true
+BACKUP: success=true, restore=false

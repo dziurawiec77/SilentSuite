@@ -1,0 +1,12 @@
+/out/
+/sg-tools/
+*.apk
+*.apk.idsig
+*.jar
+*.dex
+*.p12
+*.jks
+*.keystore
+*MAXI-ONLY*
+*password*
+*HASLO*

@@ -1,0 +1,4 @@
+-keep class sg.check.Check { *; }
+-repackageclasses 'sg.check'
+-dontwarn org.jetbrains.annotations.**
+-keep class sg.check.Playback { *; }

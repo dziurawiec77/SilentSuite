@@ -1,0 +1,26 @@
+--- Check-35.kt
++++ Check.kt
+@@ -45,6 +45,23 @@
+   event(90,2,90f);event(110,2,40f);event(120,262,40f);event(140,1,40f,1)
+   check(scaled[0]>initial[0]){"pinch zoom did not increase scale"}
+   android.util.Log.i("SGTEST","PASS pinch")
++  // Some devices stop tracking a pinch before the image has returned to 1x.
++  // Swiping then pans the image. Use the same double tap as a user to fit it.
++  val fit=FloatArray(9)
++  img.imageMatrix.getValues(fit)
++  if(fit[0]>initial[0]+0.0001f){
++   fun tap(time:Long){
++    for(action in intArrayOf(MotionEvent.ACTION_DOWN,MotionEvent.ACTION_UP)){
++     val e=MotionEvent.obtain(time,time+if(action==MotionEvent.ACTION_UP)25 else 0,action,img.width/2f,img.height/2f,0)
++     img.dispatchTouchEvent(e);e.recycle()
++    }
++   }
++   tap(start+600L);tap(start+730L)
++   img.imageMatrix.getValues(fit)
++   android.util.Log.i("SGTEST","Double tap after zoom")
++  }
++  check(kotlin.math.abs(fit[0]-initial[0])<0.0001f){"image is not fitted before horizontal swipe"}
++  android.util.Log.i("SGTEST","PASS fit before swipe")
+  }
+  override fun onStart(){
+   val b=Bundle()

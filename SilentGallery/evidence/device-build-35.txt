@@ -1,0 +1,19 @@
+Verifies
+Verified using v1 scheme (JAR signing): false
+Verified using v2 scheme (APK Signature Scheme v2): false
+Verified using v3 scheme (APK Signature Scheme v3): true
+Verified using v3.1 scheme (APK Signature Scheme v3.1): false
+Verified using v3.2 scheme (APK Signature Scheme v3.2): false
+Verified using v4 scheme (APK Signature Scheme v4): false
+Verified for SourceStamp: false
+Number of signers: 1
+V3.0 Signer: certificate DN: CN=SilentGallery Beta 1 Test
+V3.0 Signer: certificate SHA-256 digest: b491ad917734abcf5531190084eebd1f4c73f7f13d1efd7e9b7f49b223bac1ae
+V3.0 Signer: certificate SHA-1 digest: 86abd467221109550a01b51f959834c1cdc9ddf0
+V3.0 Signer: certificate MD5 digest: 930420874bb64e9781fb1513ea43b7f5
+V3.0 Signer: key algorithm: RSA
+V3.0 Signer: key size (bits): 3072
+V3.0 Signer: public key SHA-256 digest: ab209bcb07a56e6ca4f945e68be6ef0b680bba067ec44f3a714e495aa166409e
+V3.0 Signer: public key SHA-1 digest: 81bb14924df475de5966ed20220b226a7ca7f46d
+V3.0 Signer: public key MD5 digest: e91c4ae2ba902db0388b7a52f127853b
+a7808fa281e645b206da52ec31c450be187212408aaa4f12ddf85ce35003d013  device/check.apk

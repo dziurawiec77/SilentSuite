@@ -1,0 +1,12 @@
+bc.jar: OK
+tink.jar: OK
+kotlin/annotations-13.0.jar: OK
+kotlin/kotlin-compiler-embeddable-2.1.21.jar: OK
+kotlin/kotlin-daemon-embeddable-2.1.21.jar: OK
+kotlin/kotlin-reflect-1.6.10.jar: OK
+kotlin/kotlin-script-runtime-2.1.21.jar: OK
+kotlin/kotlin-stdlib-2.1.21.jar: OK
+kotlin/kotlinx-coroutines-core-jvm-1.8.0.jar: OK
+kotlin/trove4j-1.0.20200330.jar: OK
+platform-37.0_r02.zip: OK
+build-tools_r37_linux.zip: OK

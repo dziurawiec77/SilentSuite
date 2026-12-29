@@ -1,0 +1,69 @@
+AOSP x86_64 API 35
+Android API 35
+Android/sdk_phone64_x86_64/emu64x:15/AE3A.240806.019/12368160:userdebug/test-keys
+21:54:08 UTC waiting for full boot (1)
+21:56:44 UTC waiting for full boot (11)
+21:59:21 UTC waiting for full boot (21)
+sys.boot_completed=1
+7ecac71c59b13b8cb9796679b6c5f3dc7c2a64f08ef4a325658de2524cd32ec3  SilentGallery-1.0-beta1.apk
+a7808fa281e645b206da52ec31c450be187212408aaa4f12ddf85ce35003d013  device/check.apk
+Installing SilentGallery
+SilentGallery-1.0-beta1.apk: 1 file pushed, 0 skipped. 29.2 MB/s (94694 bytes in 0.003s)
+Performing Push Install
+Success
+Installing test
+device/check.apk: 1 file pushed, 0 skipped. 10.9 MB/s (279073 bytes in 0.024s)
+Performing Push Install
+Success
+Starting instrumentation
+INSTRUMENTATION_RESULT: result=PASS SG
+INSTRUMENTATION_CODE: -1
+--------- beginning of main
+12-28 23:05:09.631  2026  2054 I SGTEST  : PASS Utwórz
+12-28 23:08:15.366  2026  2054 I SGTEST  : PASS Notatki
+12-28 23:08:15.556  2026  2054 I SGTEST  : PASS ＋  Nowa notatka
+12-28 23:08:15.597  2026  2054 I SGTEST  : PASS Nowa notatka
+12-28 23:08:16.207  2026  2054 I SGTEST  : PASS Próba
+12-28 23:08:16.207  2026  2054 I SGTEST  : Łódź 123
+12-28 23:08:16.351  2026  2054 I SGTEST  : PASS Edytuj notatkę
+12-28 23:08:16.971  2026  2054 I SGTEST  : PASS Próba
+12-28 23:08:16.971  2026  2054 I SGTEST  : Zmiana
+12-28 23:08:17.024  2026  2054 I SGTEST  : PASS Odblokuj
+12-28 23:08:30.111  2026  2054 I SGTEST  : PASS Notatki
+12-28 23:08:30.136  2026  2054 I SGTEST  : PASS Próba
+12-28 23:08:30.136  2026  2054 I SGTEST  : Zmiana
+12-28 23:08:30.192  2026  2054 I SGTEST  : PASS Usuń notatkę
+12-28 23:08:30.218  2026  2054 I SGTEST  : PASS Tak, usuń
+12-28 23:08:30.823  2026  2054 I SGTEST  : PASS Tu pojawią się Twoje zaszyfrowane notatki.
+12-28 23:08:30.864  2026  2054 I SGTEST  : PASS Sortuj  ·  Najnowszy import
+12-28 23:08:30.947  2026  2054 I SGTEST  : PASS Nazwa A–Z
+12-28 23:08:31.003  2026  2054 I SGTEST  : PASS Sortuj  ·  Nazwa A–Z
+12-28 23:08:31.067  2026  2054 I SGTEST  : PASS Usuń oryginały po imporcie  ·  Nie
+12-28 23:08:31.172  2026  2054 I SGTEST  : PASS Usuń oryginały po imporcie  ·  Tak
+12-28 23:08:31.223  2026  2054 I SGTEST  : PASS Usuń oryginały po imporcie  ·  Nie
+12-28 23:08:33.147  2026  2054 I SGTEST  : PASS Wszystkie zdjęcia
+12-28 23:08:34.785  2026  2054 I SGTEST  : PASS SG-A.jpg
+12-28 23:08:34.824  2026  2054 I SGTEST  : PASS 1 / 2
+12-28 23:08:35.368  2026  2026 I SGTEST  : PASS pinch
+12-28 23:08:46.154  2026  2054 I SGTEST  : PASS 2 / 2
+12-28 23:08:46.316  2026  2054 I SGTEST  : PASS Informacje o zdjęciu
+12-28 23:08:46.316  2026  2054 I SGTEST  : PASS EXIF
+12-28 23:08:46.337  2026  2054 I SGTEST  : PASS ‹   Wróć
+12-28 23:08:46.358  2026  2054 I SGTEST  : PASS ‹  Wróć
+12-28 23:08:46.590  2026  2054 I SGTEST  : PASS Zablokuj
+12-28 23:08:46.597  2026  2054 I SGTEST  : PASS Odblokuj
+12-28 23:15:56.044  2026  2054 I SGTEST  : PASS Ustawienia
+12-28 23:15:56.124  2026  2054 I SGTEST  : PASS Motyw  ·  Systemowy
+12-28 23:15:56.161  2026  2054 I SGTEST  : PASS Ustawienia
+12-28 23:15:56.230  2026  2054 I SGTEST  : PASS Motyw  ·  Jasny
+12-28 23:15:56.334  2026  2054 I SGTEST  : PASS Zablokuj
+12-28 23:15:56.474  2026  2054 I SGTEST  : PASS Motyw  ·  Ciemny
+12-28 23:15:56.522  2026  2054 I SGTEST  : PASS Odblokuj
+12-28 23:16:07.083  2026  2054 I SGTEST  : PASS Ustawienia
+12-28 23:16:07.133  2026  2054 I SGTEST  : PASS Zmień hasło
+12-28 23:16:07.176  2026  2054 I SGTEST  : PASS Zapisz nowe hasło
+12-28 23:16:22.299  2026  2054 I SGTEST  : PASS Odblokuj
+12-28 23:16:30.968  2026  2054 I SGTEST  : PASS SG-A.jpg
+12-28 23:16:30.970  2026  2054 I SGTEST  : PASS SG-B.jpg
+12-28 23:16:30.981  2026  2054 I SGTEST  : PASS Zablokuj
+exit=0

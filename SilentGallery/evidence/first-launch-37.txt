@@ -1,0 +1,9 @@
+Starting: Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] cmp=pl.silentgallery.beta1/pl.silentgallery.test.Main }
+Status: ok
+LaunchState: COLD
+Activity: pl.silentgallery.beta1/pl.silentgallery.test.Main
+TotalTime: 10105
+WaitTime: 10147
+Complete
+start-result=0
+- waiting for device -

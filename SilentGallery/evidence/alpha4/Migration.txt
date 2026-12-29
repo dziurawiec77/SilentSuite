@@ -1,0 +1,1 @@
+PASS alpha3 backup -> alpha4 restore -> password change -> old password rejected -> note + JPEG bytes -> new backup restored

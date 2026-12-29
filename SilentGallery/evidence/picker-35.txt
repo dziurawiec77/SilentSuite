@@ -1,0 +1,18 @@
+Android API 35, DocumentsUI after Check on the same fresh emulator
+7ecac71c59b13b8cb9796679b6c5f3dc7c2a64f08ef4a325658de2524cd32ec3  SilentGallery-1.0-beta1.apk
+993be49be0c44d2401ea46790866cab6874e1f6780d5d3753d1f5566fac56358  out/picker/picker.apk
+out/picker/picker.apk: 1 file pushed, 0 skipped. 50.0 MB/s (29091 bytes in 0.001s)
+Performing Push Install
+Success
+INSTRUMENTATION_RESULT: result=PASS SG PICKER
+INSTRUMENTATION_CODE: -1
+--------- beginning of main
+12-29 00:51:37.272  3075  3088 I SGPICK  : SOURCE Pick434412.jpg 8521314a8f6fde792ed000b3a44f33adb967bd2b8096b82c1dba2e69a075d514
+12-29 00:52:22.075  3075  3088 I SGPICK  : system picker com.android.documentsui navigationBarBackground,action_bar_root,content,coordinator_layout,drawer_layout,app_bar,container_save,collapsing_toolbar,container_search_fragment,container_directory,drawer_edge
+12-29 00:52:22.075  3075  3088 I SGPICK  : PASS system picker opened
+12-29 00:52:22.787  3075  3088 I SGPICK  : PASS cancelled, no photo added
+12-29 00:52:25.187  3075  3088 I SGPICK  : PASS selected own JPEG in DocumentsUI
+12-29 00:52:26.107  3075  3088 I SGPICK  : PASS returned to gallery
+12-29 00:52:26.512  3075  3088 I SGPICK  : PASS new JPEG thumbnail
+12-29 00:52:26.555  3075  3088 I SGPICK  : PASS original retained byte for byte
+exit=0

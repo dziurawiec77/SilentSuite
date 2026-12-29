@@ -1,0 +1,9 @@
+#!/bin/bash
+set -eu
+cd "$(dirname "$0")"/..
+[[ "$(adb get-serialno)" == emulator-* ]] || exit 1
+tmp=$(adb shell mktemp -d /data/local/tmp/sgtest.XXXXXX | tr -d '\r')
+[[ "$tmp" == /data/local/tmp/sgtest.?????? ]] || exit 1
+adb push out/art/classes.dex tests/alpha4-sample.sg robolectric/test.jpg "$tmp/"
+adb shell "chmod 444 $tmp/classes.dex && CLASSPATH=$tmp/classes.dex app_process -Djava.io.tmpdir=$tmp /system/bin pl.silentgallery.test.SmokeKt $tmp"
+adb shell "rm -f $tmp/classes.dex $tmp/alpha4-sample.sg $tmp/test.jpg && rmdir $tmp"

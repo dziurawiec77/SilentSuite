@@ -1,0 +1,6 @@
+Android API 35 sys.boot_completed=1
+7ecac71c59b13b8cb9796679b6c5f3dc7c2a64f08ef4a325658de2524cd32ec3
+  Package [pl.silentgallery.beta1] (f3b1ce3):
+    versionCode=5 minSdk=31 targetSdk=37
+    versionName=1.0-beta1
+    User 0: ceDataInode=344600 deDataInode=90661 installed=true hidden=false suspended=false distractionFlags=0 stopped=true notLaunched=true enabled=0 instant=false virtual=false quarantined=false

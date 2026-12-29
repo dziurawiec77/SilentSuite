@@ -1,0 +1,14 @@
+#!/bin/bash
+set -eu
+cd "$(dirname "$0")"
+rm -f check.apk check.apk.idsig check.jar classes.dex
+android=$SG/android-37.0/android.jar
+b=$SG/bt
+std=$SG/kotlin/kotlin-stdlib-2.1.21.jar
+java -cp "$SG/kotlin/*" org.jetbrains.kotlin.cli.jvm.K2JVMCompiler -no-stdlib -no-reflect -jvm-target 1.8 -classpath "$android:$std" Check.kt Playback.kt -d check.jar
+extra=()
+if [[ -f ../out/clips/chart.mp4 && -f ../out/clips/silence.m4a ]];then extra=(-A ../out/clips);fi
+"$b/aapt2" link "${extra[@]}" -I "$android" --manifest AndroidManifest.xml -o check.apk
+java -cp "$b/lib/d8.jar" com.android.tools.r8.R8 --release --min-api 31 --lib "$android" --pg-conf test.pro --output . check.jar "$std"
+zip -q check.apk classes.dex
+"$b/apksigner" sign --ks "$SG/test.p12" --ks-pass pass:android check.apk

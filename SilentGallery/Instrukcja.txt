@@ -1,0 +1,33 @@
+UWAGA — dokumentacja oryginalnej paczki testowej Astry. Publiczne wydanie ma ten sam pakiet, ale inny, stały certyfikat SilentGallery. Przeczytaj PUBLICATION.md przed instalacją lub migracją. APK z podpisem testowym nie jest publikowany w repozytorium.
+
+SilentGallery 1.0 beta 1
+Android 12 lub nowszy • wersja do testów
+
+PRZEJŚCIE Z ALPHA4
+
+1. Pozostaw zainstalowaną alfę i zachowaj oryginalne zdjęcia. W alfie otwórz Ustawienia → Zapisz kopię .sg. Umieść plik poza katalogiem aplikacji. Zachowaj drugą kopię w osobnym miejscu.
+2. Zainstaluj SilentGallery-1.0-beta1.apk. Na liście aplikacji pojawi się SilentGallery β1. Ma osobny schowek.
+3. Przy pierwszym uruchomieniu wybierz „Przywróć zaszyfrowaną kopię”. Zrób to przed utworzeniem pustego schowka. Wskaż plik .sg, podaj hasło z alfy i wybierz „Odblokuj”.
+4. Porównaj liczbę plików, albumy oraz notatki, otwórz kilka zdjęć i film. Wyeksportuj testowy plik i porównaj go z oryginałem. Zapisz nową kopię .sg pod inną nazwą. Przetestuj jej odtworzenie w pustej instalacji, zanim zaczniesz polegać na becie.
+
+Jeśli w becie masz już schowek, ekran przywracania jest niedostępny. Aplikacja nie łączy dwóch schowków. Nie czyść danych aplikacji ani nie odinstalowuj jej bez sprawdzonej kopii. Niepotwierdzoną lub przerwaną kopię zapisz ponownie w innym miejscu.
+
+PIERWSZY SCHOWEK I ZMIANA HASŁA
+
+Gdy zaczynasz od zera, wpisz dwukrotnie długą, unikalną frazę (minimum 12 znaków) i wybierz „Utwórz”. Brak funkcji odzyskiwania hasła.
+Aby zmienić hasło, wybierz Ustawienia → Zmień hasło. Wpisz dotychczasowe hasło i dwukrotnie nowe. Po odblokowaniu zapisz kolejną kopię. Starsze kopie .sg i schowek w alfie nadal otwiera stare hasło.
+
+PLIKI I ALBUMY
+
+„Dodaj pliki” otwiera wybór systemowy. Możesz zaznaczyć wiele zdjęć, filmów, nagrań lub plików TXT. Poczekaj na zakończenie operacji. Jeśli źródło poda niezgodną długość, dana pozycja zostanie pominięta. W galerii widać też materiały inne niż zdjęcia. Daty sortowania oznaczają czas importu. Nowy album pojawi się po dodaniu pierwszego pliku.
+Dotknięcie miniatury otwiera podgląd. Jedno stuknięcie przełącza pasek, dwa zmieniają powiększenie. Można rozsunąć palce do 6× i przesuwać obraz. Przy 1× przesuń w bok, by zmienić zdjęcie. „Opcje” pokazują m.in. wymiary i dostępne EXIF. Android lub dostawca może ograniczyć dane lokalizacyjne. Zdjęcie w podglądzie może być pomniejszone.
+Eksport tworzy jawną kopię zaimportowanych danych. Wybrane miejsce może synchronizować pliki z chmurą. W razie przerwania eksportu sprawdź, czy w tym miejscu nie pozostał fragment pliku. Jeśli dostawca nie pozwala na odczyt kontrolny, sprawdź wynik osobno.
+
+USUWANIE
+
+Domyślnie import zachowuje oryginały. Podczas testów pozostaw tę opcję bez zmian. Włączenie „Usuń oryginały po imporcie” pozwala poprosić Androida o trwałe usunięcie lokalnych multimediów po porównaniu dostępnych bajtów. Odmowa pozostawia oba pliki. TXT, nieobsługiwane adresy i grupy powyżej 2000 zakwalifikowanych pozycji nie są kierowane do usunięcia. Zmiana pliku po porównaniu oraz synchronizacja mogą wpłynąć na wynik. Sprawdź listę i zachowaj niezależny egzemplarz. Nie testuj tej funkcji na jedynych oryginałach.
+Usunięcie ze schowka nie usuwa pliku z istniejących kopii zapasowych.
+
+SESJA I NOTATKI
+
+„Zablokuj” i wyłączenie ekranu kończą sesję. Limit w tle wynosi domyślnie 60 s, podczas wyboru plików 5 min. Przed oddaniem telefonu użyj „Zablokuj”. Niezapisana treść notatki przepada po blokadzie. Zapisane notatki są częścią kopii .sg. Dla wygody listy plików, notatek i albumów mają po 24 pozycje na stronie.

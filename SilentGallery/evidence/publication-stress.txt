@@ -1,0 +1,2 @@
+PASS JVM maximum heap 201326592 bytes
+PASS 1000 notes, 67108987 bytes, 10 seek positions, output failure, retry, restore and exact export

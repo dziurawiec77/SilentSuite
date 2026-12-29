@@ -1,0 +1,8 @@
+-keep class pl.silentgallery.test.Main { *; }
+-keep class * extends android.media.MediaDataSource { *; }
+-dontwarn org.jetbrains.annotations.**
+-dontwarn javax.annotation.**
+-dontwarn com.google.errorprone.annotations.**
+-dontwarn org.checkerframework.**
+-dontwarn java.lang.invoke.StringConcatFactory
+-dontobfuscate

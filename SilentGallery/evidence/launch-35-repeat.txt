@@ -1,0 +1,9 @@
+Starting: Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] cmp=pl.silentgallery.beta1/pl.silentgallery.test.Main }
+Status: ok
+LaunchState: UNKNOWN (0)
+Activity: pl.silentgallery.beta1/pl.silentgallery.test.Main
+WaitTime: 817
+Complete
+start-result=0
+      topResumedActivity=ActivityRecord{32112ab u0 com.android.sdksetup/.DefaultActivity t6}
+12-29 00:31:03.105   580  1032 I ActivityTaskManager: START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10000000 cmp=pl.sile

@@ -1,0 +1,7 @@
+PASS migration from alpha4 source fixture, password rotation, note + album + JPEG
+PASS failed removal retains entry, shortened or changed key stops backup and deletion
+PASS duplicate ID, short/long import, interrupted import and export, damaged tail before plaintext
+PASS restored beta backup byte-for-byte JPEG, old backup still opens, no staged data on cancellation
+OK six sort modes, comparison equal, changed, extended, empty and truncated
+OK minimum length, overwrite refusal, empty input, encrypted metadata, substitution, 1..5242880 bytes, damaged index/key
+OK password rotation, notes, seek, backup, truncation, tamper, export, delete

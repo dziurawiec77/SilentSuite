@@ -1,0 +1,15 @@
+Note: Suite.java uses or overrides a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+JUnit version 4.13.2
+.PASS API 35 simulated media: identical, modified, empty, unsupported picker
+.EXIF 35 [‹   Wróć, Informacje o zdjęciu, B.jpg, image/jpeg
+320 × 210 px
+1793 B
+Aparat  ·  SGtest, Album  ·  Bez albumu, Eksportuj bez szyfrowania, Usuń ze schowka, pl.silentgallery.test.Main]
+PASS API 35 photo, pinch, swipe, info, return
+.PASS API 35 notes, unlock, sort, deletion preference
+.
+Time: 25.132
+
+OK (4 tests)
+

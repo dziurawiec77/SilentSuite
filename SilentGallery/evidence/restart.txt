@@ -1,0 +1,6 @@
+PASS JVM process stop during restore, reopened previous vault, exact JPEG and archive, retry passed
+PASS JVM process stop during index, reopened previous vault, exact JPEG and archive
+PASS JVM process stop during import, reopened previous vault, exact JPEG and archive
+PASS JVM process stop during password, reopened previous vault, exact JPEG and archive
+Observed after four stops: 1 restore directory, 2 partial files and 1 unindexed object
+PASS subsequent import, password change and new login

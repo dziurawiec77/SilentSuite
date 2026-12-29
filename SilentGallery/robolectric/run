@@ -1,0 +1,18 @@
+#!/bin/bash
+set -eu
+cd "$(dirname "$0")"
+: "${SG:?Set SG to the toolchain directory}"
+test -f ../out/app.jar && test -f ../out/base.apk || { echo 'Compile the APK first.'; exit 1; }
+mkdir -p ../out/ui/com/android/tools
+"$SG/bt/aapt2" dump xmltree ../out/base.apk --file AndroidManifest.xml >../out/ui/manifest.txt
+grep -Eq 'enableOnBackInvokedCallback.*=true' ../out/ui/manifest.txt || exit 1
+cat >../out/ui/com/android/tools/test_config.properties <<EOF
+android_merged_manifest=$PWD/../AndroidManifest.xml
+android_resource_apk=$PWD/../out/base.apk
+android_custom_package=pl.silentgallery.beta1
+EOF
+cp="../out/ui:../out/app.jar:$SG/bc.jar:$SG/tink.jar:$SG/kotlin/kotlin-stdlib-2.1.21.jar"
+for dep in "$PWD"/*.jar; do case "$dep" in */android-all-*) continue;; esac; cp="$cp:$dep"; done
+cp="$cp:$PWD/android-all-17-robolectric-16653203.jar"
+java -cp "$cp" com.sun.tools.javac.Main -d ../out/ui -proc:none Suite.java
+exec java --add-opens java.base/java.io=ALL-UNNAMED -Xmx1650m -Drobolectric.usePreinstrumentedJars=false -Drobolectric.dependency.dir="$PWD" -Drobolectric.enabledSdks="${APIS:-33,35,37}" -cp "$cp" org.junit.runner.JUnitCore Suite

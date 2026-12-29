@@ -1,0 +1,14 @@
+Android 15, API 35. AOSP system boot before installation of the beta APK.
+AOSP x86_64 API 35
+Android API 35
+Android/sdk_phone64_x86_64/emu64x:15/AE3A.240806.019/12368160:userdebug/test-keys
+W/Watchdog(  618): *** WATCHDOG KILLING SYSTEM PROCESS: Blocked in handler on main thread (main) for 79s
+W/Watchdog(  618): main annotated stack trace:
+W/Watchdog(  618):     at com.android.server.SystemServer.startOtherServices(SystemServer.java:3028)
+W/Watchdog(  618):     at com.android.server.SystemServer.main(SystemServer.java:657)
+W/Watchdog(  618): *** GOODBYE!
+I/boot_progress_start(  345): 221468
+I/boot_progress_ams_ready(  618): 629262
+I/boot_progress_start( 1134): 689990
+I/boot_progress_ams_ready( 1251): 938962
+I/am_anr  ( 1251): [0,1628,com.android.systemui,818462221,Process ProcessRecord{9628e83 1628:com.android.systemui/u0a123} failed to complete startup]

@@ -1,0 +1,17 @@
+#!/bin/bash
+set -euo pipefail
+cd "$(dirname "$0")"
+out=../out/picker
+mkdir -p "$out"
+android=$SG/android-37.0/android.jar
+b=$SG/bt
+std=$SG/kotlin/kotlin-stdlib-2.1.21.jar
+java -cp "$SG/kotlin/*" org.jetbrains.kotlin.cli.jvm.K2JVMCompiler -no-stdlib -no-reflect -jvm-target 1.8 -classpath "$android:$std" Check.kt Picker.kt -d "$out/test.jar"
+"$b/aapt2" link -I "$android" --manifest PickerManifest.xml -o "$out/picker.apk"
+sed '/sg.check.Playback/d' test.pro >"$out/picker.pro"
+echo '-keep class sg.check.Picker { *; }' >>"$out/picker.pro"
+java -Xmx1100m -cp "$b/lib/d8.jar" com.android.tools.r8.R8 --release --min-api 31 --lib "$android" --pg-conf "$out/picker.pro" --output "$out" "$out/test.jar" "$std"
+(cd "$out" && zip -q picker.apk classes.dex)
+"$b/apksigner" sign --ks "$SG/test.p12" --ks-pass pass:android "$out/picker.apk"
+"$b/apksigner" verify --verbose --print-certs "$out/picker.apk"
+sha256sum "$out/picker.apk"

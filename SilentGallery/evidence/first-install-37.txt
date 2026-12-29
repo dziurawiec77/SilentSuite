@@ -1,0 +1,18 @@
+AOSP x86_64 API 37
+Android API 37
+Android/sdk_phone64_x86_64/emu64x:17/CE2A.260420.051.A3/16571990:userdebug/test-keys
+21:54:37 UTC waiting for full boot (1)
+21:57:11 UTC waiting for full boot (11)
+21:59:59 UTC waiting for full boot (21)
+22:02:54 UTC waiting for full boot (31)
+22:05:36 UTC waiting for full boot (41)
+sys.boot_completed=1
+7ecac71c59b13b8cb9796679b6c5f3dc7c2a64f08ef4a325658de2524cd32ec3  SilentGallery-1.0-beta1.apk
+a7808fa281e645b206da52ec31c450be187212408aaa4f12ddf85ce35003d013  device/check.apk
+Installing SilentGallery
+SilentGallery-1.0-beta1.apk: 1 file pushed, 0 skipped. 27.3 MB/s (94694 bytes in 0.003s)
+Performing Push Install
+Success
+Installing test
+device/check.apk: 1 file pushed, 0 skipped. 14.8 MB/s (279073 bytes in 0.018s)
+- waiting for device -

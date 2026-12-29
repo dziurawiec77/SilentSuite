@@ -1,0 +1,20 @@
+UWAGA — dokumentacja oryginalnej paczki testowej Astry. Publiczne wydanie ma ten sam pakiet, ale inny, stały certyfikat SilentGallery. Przeczytaj PUBLICATION.md przed instalacją lub migracją. APK z podpisem testowym nie jest publikowany w repozytorium.
+
+SilentGallery 1.0 beta 1 • 29.12.2026, 01:04 CET
+Wersja do testów na Androidzie 13, 15 i 17. Beta instaluje się obok alpha4. Poprawiono dwa błędy alfy związane z tworzeniem kopii i usuwaniem plików. Zachowaj alfę, niezależną kopię .sg i oryginalne multimedia. Podczas testów pozostaw wyłączone usuwanie oryginałów.
+
+Zapisane wyniki
+• Po ponownej kompilacji potwierdzono zgodność kodu DEX, manifestu, zasobów i ikony w APK.
+• Zaliczone testy JVM, 1000 notatek i ponad 64 MiB danych, 4 przerwania procesu, eksport zgodnych plików MP4, M4A i TXT po przywróceniu kopii oraz 31/31 prób Robolectric.
+• Po przerwaniu procesu mogą pozostać pliki robocze zajmujące miejsce. Szczegóły w Audyt.md.
+• Android 13 (API 33). Test schowka w ART zaliczony. Instalacja, interfejs i odtwarzacz zaliczone.
+• Android 15 (API 35). Test schowka w ART zaliczony. Zaliczono instalację, interfejs, odtwarzacz i systemowy selektor plików.
+• Android 17 (API 37). Test schowka w ART zaliczony. Instalacja, interfejs i odtwarzacz zaliczone.
+• Na Androidzie 15 gesty przeszły bez pomocy po poprawieniu testu. W osobnej próbie selektora wybrano „Czekaj” w komunikacie interfejsu Androida. Wybór pliku i kontrolę zgodności wykonał skrypt.
+• Na Androidzie 17 powtórzono próbę po ponownym utworzeniu ekranu. Jakość obrazu i dźwięku na wszystkich trzech wersjach pozostaje do oceny na telefonach.
+
+Kolejne próby na sprzęcie opisano w Testy-telefon.md.
+• Na telefonach sprawdzić systemowy wybór plików, odmowę i zgodę na usunięcie tylko zbędnych kopii, działanie po powrocie z tła, obrót, wideo, dźwięk i większe zbiory.
+• Zachować oryginalną alfę i osobną kopię .sg. Wersja instalacyjna ma podpis testowy. Klucza prywatnego nie dołączono.
+
+Instrukcje i ograniczenia są w README.md, Instrukcja.txt i Audyt.md. Wyniki znajdują się w katalogu evidence.

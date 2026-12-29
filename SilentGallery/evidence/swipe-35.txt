@@ -1,0 +1,4 @@
+Supplementary horizontal swipe in the first photo view
+result=0
+Double tap to return to 1x then swipe left
+result=0

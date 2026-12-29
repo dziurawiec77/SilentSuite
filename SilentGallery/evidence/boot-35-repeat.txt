@@ -1,0 +1,17 @@
+--------- beginning of events
+I/boot_progress_start(  346): 78043
+I/boot_progress_preload_start(  346): 94010
+I/boot_progress_preload_end(  346): 102506
+I/boot_progress_system_run(  580): 109043
+I/boot_progress_pms_start(  580): 111820
+I/boot_progress_pms_system_scan_start(  580): 111907
+I/boot_progress_pms_data_scan_start(  580): 124430
+I/boot_progress_pms_scan_end(  580): 124451
+I/boot_progress_pms_ready(  580): 125962
+I/boot_progress_ams_ready(  580): 192673
+I/boot_progress_enable_screen(  580): 205114
+I/wm_boot_animation_done(  580): 216834
+I/am_anr  (  580): [0,1095,com.android.phone,952647245,Process ProcessRecord{e25dfe5 1095:com.android.phone/1001} failed to complete startup]
+I/am_anr  (  580): [0,952,com.android.systemui,818462221,executing service com.android.systemui/.keyguard.KeyguardService, waited 20013ms]
+I/am_anr  (  580): [0,1464,com.android.phone,952647245,Process ProcessRecord{e25dfe5 1464:com.android.phone/1001} failed to complete startup]
+I/am_anr  (  580): [0,2010,com.android.phone,952647245,Process ProcessRecord{e25dfe5 2010:com.android.phone/1001} failed to complete startup]

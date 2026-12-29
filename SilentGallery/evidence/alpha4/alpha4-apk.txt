@@ -1,0 +1,32 @@
+Verifies
+Verified using v1 scheme (JAR signing): false
+Verified using v2 scheme (APK Signature Scheme v2): false
+Verified using v3 scheme (APK Signature Scheme v3): true
+Verified using v3.1 scheme (APK Signature Scheme v3.1): false
+Verified using v4 scheme (APK Signature Scheme v4): false
+Verified for SourceStamp: false
+Number of signers: 1
+Signer #1 certificate DN: CN=SilentGallery Test
+Signer #1 certificate SHA-256 digest: c7107a2876678f4d2ab828a9289e952beb995d12beee09d47fccc6cceea621f5
+Signer #1 certificate SHA-1 digest: ded4b4f55eadcff2d7c30ffdc5e9b54b7e1cf657
+Signer #1 certificate MD5 digest: 8832b1d471b702e40855818ac56e11fa
+Signer #1 key algorithm: RSA
+Signer #1 key size (bits): 3072
+Signer #1 public key SHA-256 digest: 0ee4c44d7f7d52e0074653fda0fa3ad2812343628426059a8ecb1600f06924de
+Signer #1 public key SHA-1 digest: 0b4414179f2408a741c75bdc8a9c7dfa160c2e3a
+Signer #1 public key MD5 digest: 95990c7013d492f4ed842adcaad167c1
+package: pl.silentgallery.alpha4
+package: name='pl.silentgallery.alpha4' versionCode='4' versionName='1.0-alpha4' platformBuildVersionName='15' platformBuildVersionCode='35' compileSdkVersion='35' compileSdkVersionCodename='15'
+sdkVersion:'31'
+targetSdkVersion:'35'
+application-label:'SilentGallery α4'
+application-icon-160:'res/drawable/logo.xml'
+application: label='SilentGallery α4' icon='res/drawable/logo.xml'
+AndroidManifest.xml
+res/drawable/logo.xml
+resources.arsc
+classes.dex
+META-INF/TEST.SF
+META-INF/TEST.RSA
+META-INF/MANIFEST.MF
+4ec5033f153f07b5d3e233d267da6c96ffbe4025901622711d685e33e0353646  SilentGallery-1.0-alpha4.apk

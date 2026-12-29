@@ -1,0 +1,11 @@
+Starting: Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] cmp=pl.silentgallery.beta1/pl.silentgallery.test.Main }
+Status: ok
+LaunchState: COLD
+Activity: pl.silentgallery.beta1/pl.silentgallery.test.Main
+TotalTime: 15283
+WaitTime: 15366
+Complete
+start-result=0
+1926
+    topResumedActivity=ActivityRecord{79d46f5 u0 pl.silentgallery.beta1/pl.silentgallery.test.Main} t8}
+12-28 23:39:20.115   583   602 I ActivityTaskManager: Displayed pl.silentgallery.beta1/pl.silentgallery.test.Main: +15s283ms

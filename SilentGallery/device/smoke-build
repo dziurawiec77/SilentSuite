@@ -1,0 +1,9 @@
+#!/bin/bash
+set -eu
+cd "$(dirname "$0")"/..
+mkdir -p out/art
+libs=$SG/kotlin/kotlin-stdlib-2.1.21.jar:$SG/bc.jar:$SG/tink.jar
+android=$SG/android-37.0/android.jar
+java -cp "$SG/kotlin/*" org.jetbrains.kotlin.cli.jvm.K2JVMCompiler -no-stdlib -no-reflect -jvm-target 1.8 -classpath "$libs:$android" src/Vault.kt device/Smoke.kt -d out/smoke.jar
+echo '-keep class pl.silentgallery.test.SmokeKt { *; }' >out/smoke.pro
+java -Xmx1600m -cp "$SG/bt/lib/d8.jar" com.android.tools.r8.R8 --release --min-api 31 --lib "$android" --output out/art --pg-conf rules.pro --pg-conf out/smoke.pro out/smoke.jar "$SG"/{bc,tink}.jar "$SG/kotlin/kotlin-stdlib-2.1.21.jar"

@@ -1,0 +1,46 @@
+Verifies
+Verified using v1 scheme (JAR signing): false
+Verified using v2 scheme (APK Signature Scheme v2): false
+Verified using v3 scheme (APK Signature Scheme v3): true
+Verified using v3.1 scheme (APK Signature Scheme v3.1): false
+Verified using v3.2 scheme (APK Signature Scheme v3.2): false
+Verified using v4 scheme (APK Signature Scheme v4): false
+Verified for SourceStamp: false
+Number of signers: 1
+V3.0 Signer: certificate DN: CN=SilentGallery Release, O=Maxi and Dzipiti Kapela
+V3.0 Signer: certificate SHA-256 digest: f66d3747792f50b1af12f754577fd217ae78e854a7ff2f3397ae3a6847f984a1
+V3.0 Signer: certificate SHA-1 digest: 6c3c91230ab8b71131bd78d10bb10b4955ddd058
+V3.0 Signer: certificate MD5 digest: 06a90fcd6bf672154ced286977dcd331
+V3.0 Signer: key algorithm: RSA
+V3.0 Signer: key size (bits): 3072
+V3.0 Signer: public key SHA-256 digest: 9b4d35703be496cd36b7c41182b9e25a7472fe3de68c64b1875d2d9cc18214ac
+V3.0 Signer: public key SHA-1 digest: 87f291318df2844589dc91d36ed39c62146b0b39
+V3.0 Signer: public key MD5 digest: 3144750498fbc513cc908917fec487e6
+package: pl.silentgallery.beta1
+package: name='pl.silentgallery.beta1' versionCode='5' versionName='1.0-beta1' platformBuildVersionName='17' platformBuildVersionCode='37' compileSdkVersion='37' compileSdkVersionCodename='17'
+sdkVersion:'31'
+targetSdkVersion:'37'
+application-label:'SilentGallery β1'
+application-icon-160:'res/drawable/logo.xml'
+application: label='SilentGallery β1' icon='res/drawable/logo.xml'
+AndroidManifest.xml
+res/drawable/logo.xml
+resources.arsc
+classes.dex
+META-INF/SILENTGA.SF
+META-INF/SILENTGA.RSA
+META-INF/MANIFEST.MF
+95dccbb17202f1ccdf1cc53d171cfb740af301b12a02df0d4d3e0635e178a9d1  SilentGallery-1.0-beta1-release.apk
+PASS signature for API 33
+PASS signature for API 35
+PASS signature for API 37
+    A: http://schemas.android.com/apk/res/android:versionName(0x0101021c)="1.0-beta1" (Raw: "1.0-beta1")
+        A: http://schemas.android.com/apk/res/android:minSdkVersion(0x0101020c)=31
+        A: http://schemas.android.com/apk/res/android:targetSdkVersion(0x01010270)=37
+        A: http://schemas.android.com/apk/res/android:allowBackup(0x01010280)=false
+        A: http://schemas.android.com/apk/res/android:usesCleartextTraffic(0x010104ec)=false
+        A: http://schemas.android.com/apk/res/android:enableOnBackInvokedCallback(0x0101066c)=true
+            A: http://schemas.android.com/apk/res/android:exported(0x01010010)=true
+            A: http://schemas.android.com/apk/res/android:excludeFromRecents(0x01010017)=true
+Processing 'SilentGallery-1.0-beta1-release.apk'...
+Checksum verified

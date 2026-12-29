@@ -1,0 +1,29 @@
+PASS checksums from unpacked project
+PASS APK byte identity
+PASS migration from alpha4 source fixture, password rotation, note + album + JPEG
+PASS failed removal retains entry, shortened or changed key stops backup and deletion
+PASS duplicate ID, short/long import, interrupted import and export, damaged tail before plaintext
+PASS restored beta backup byte-for-byte JPEG, old backup still opens, no staged data on cancellation
+OK six sort modes, comparison equal, changed, extended, empty and truncated
+OK minimum length, overwrite refusal, empty input, encrypted metadata, substitution, 1..5242880 bytes, damaged index/key
+OK password rotation, notes, seek, backup, truncation, tamper, export, delete
+PASS JVM process stop during restore, reopened previous vault, exact JPEG and archive, retry passed
+PASS JVM process stop during index, reopened previous vault, exact JPEG and archive
+PASS JVM process stop during import, reopened previous vault, exact JPEG and archive
+PASS JVM process stop during password, reopened previous vault, exact JPEG and archive
+Observed after four stops: 1 restore directory, 2 partial files and 1 unindexed object
+PASS subsequent import, password change and new login
+PASS text/plain 57 bytes, metadata, seek, EOF and exact export after restore
+PASS audio/mp4 2563 bytes, metadata, seek, EOF and exact export after restore
+PASS video/mp4 253039 bytes, metadata, seek, EOF and exact export after restore
+stream|codec_name=h264|width=480|height=270|duration=4.000000|nb_frames=96
+PASS FFmpeg decoded 96 frames with identical frame checksums for plansza.mp4
+stream|codec_name=aac|sample_rate=44100|channels=2|duration=4.000000|nb_frames=174
+PASS FFmpeg decoded 173 frames with identical frame checksums for cisza.m4a
+PASS JVM maximum heap 201326592 bytes
+PASS 1000 notes, 67108987 bytes, 10 seek positions, output failure, retry, restore and exact export
+PASS rebuilt instrument AndroidManifest.xml
+PASS rebuilt instrument resources.arsc
+PASS rebuilt instrument classes.dex
+PASS rebuilt instrument assets/chart.mp4
+PASS rebuilt instrument assets/silence.m4a
