@@ -1,0 +1,22 @@
+name: Publish signed SilentGallery beta 1
+on:
+  push:
+    branches: [release-silentgallery-beta1]
+    paths: ['release-assets/**']
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Verify and publish signed beta APK
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd release-assets
+          sha256sum -c SilentGallery-1.0-beta1-release.apk.sha256
+          gh release create SilentGallery-v1.0-beta1 SilentGallery-1.0-beta1-release.apk SilentGallery-1.0-beta1-release.apk.sha256 --title "SilentGallery 1.0-beta1" --notes-file SilentGallery.md --target 7b549640871a37042e65654a189e459156f6baf4 --prerelease
+          gh release view SilentGallery-v1.0-beta1 --json url,isPrerelease,assets
