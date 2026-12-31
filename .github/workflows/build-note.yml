@@ -1,0 +1,90 @@
+name: Build and verify SilentNote 1.3.0
+on:
+  push:
+    branches: [build-silentnote-1.3.0]
+    paths: ['.github/workflows/build-note.yml']
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: SDK
+        working-directory: SilentNote
+        run: bash ci/setup.sh
+      - name: Compile, unit-test and lint release
+        working-directory: SilentNote
+        run: ./gradlew --no-daemon testDebugUnitTest lintRelease assembleRelease
+      - name: Check APK and previous release identity
+        working-directory: SilentNote
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir -p build/verified
+          gh release download SilentNote-v1.2.0 --repo dziurawiec77/SilentSuite --pattern SilentNote-1.2.0.apk --dir build/verified
+          echo "26a2b75b172abcc465bde193f4ce4d6c9cce7076a66fac1d45907236f9a56041  build/verified/SilentNote-1.2.0.apk" | sha256sum -c
+          apksigner verify --verbose --print-certs build/verified/SilentNote-1.2.0.apk | tee build/verified/old-certificate.txt
+          grep -q '6c49f79ed08bcb7327d118e149d83f9fb7de05cad86ce0400645b12b01f3a338' build/verified/old-certificate.txt
+          python3 ci/check.py app/build/outputs/apk/release/app-release-unsigned.apk unsigned
+          zipalign -c -P 16 4 app/build/outputs/apk/release/app-release-unsigned.apk
+          cp app/build/outputs/apk/release/app-release-unsigned.apk build/verified/SilentNote-1.3.0-unsigned.apk
+          cp "$ANDROID_HOME/build-tools/36.0.0/lib/apksigner.jar" build/verified/
+          cp "$ANDROID_HOME/build-tools/36.0.0/zipalign" build/verified/
+          apkanalyzer manifest print build/verified/SilentNote-1.3.0-unsigned.apk > build/verified/manifest.xml
+          (cd build/verified && sha256sum SilentNote-1.3.0-unsigned.apk apksigner.jar zipalign > SHA256SUMS)
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: unsigned-verified
+          path: SilentNote/build/verified/
+          retention-days: 1
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: diagnostics
+          path: |
+            SilentNote/app/build/test-results/
+            SilentNote/app/build/reports/
+          retention-days: 1
+  ui:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - working-directory: SilentNote
+        run: bash ci/setup.sh
+      - working-directory: SilentNote
+        run: ./gradlew --no-daemon -Pandroid.useAndroidX=true -PuiTests -PuiJavaHome="$JAVA_HOME_21_X64" testDebugUnitTest
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: ui-results
+          path: SilentNote/app/build/test-results/
+          retention-days: 1
+  device:
+    strategy:
+      fail-fast: false
+      matrix:
+        api: [33, 35]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - working-directory: SilentNote
+        run: bash ci/setup.sh
+      - working-directory: SilentNote
+        run: bash ci/probe.sh debug ${{ matrix.api }}
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: device-${{ matrix.api }}
+          path: SilentNote/probe.txt
+          retention-days: 1
