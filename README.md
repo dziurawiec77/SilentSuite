@@ -8,7 +8,7 @@ A collection of independent, privacy-minded Android apps, developed as a hobby p
 
 | App | Version | Android | Description |
 | --- | --- | --- | --- |
-| [SilentNote](SilentNote/) | 1.2.0 · stable | 13+ | Local encrypted notebook with folders, search and .snote backups. [Signed APK](https://github.com/dziurawiec77/SilentSuite/releases/tag/SilentNote-v1.2.0). |
+| [SilentNote](SilentNote/) | 1.3.0 · pre-release | 13+ | Local encrypted notebook with folders, search, optional biometric unlock and .snote backups. [1.3.0 signed APK](https://github.com/dziurawiec77/SilentSuite/releases/tag/SilentNote-v1.3.0) · [1.2.0 stable](https://github.com/dziurawiec77/SilentSuite/releases/tag/SilentNote-v1.2.0). |
 | [SilentMonitor](SilentMonitor/) | 1.0-alpha2 | 12+ | Local device information, battery and diagnostic tools. [Signed APK](https://github.com/dziurawiec77/SilentSuite/releases/tag/SilentMonitor-v1.0-alpha2). |
 | [SilentNews](SilentNews/) | 1.0-alpha2 | 12+ | RSS/Atom reader with manual refresh, bookmarks and portable OPML lists. [Signed APK](https://github.com/dziurawiec77/SilentSuite/releases/tag/SilentNews-v1.0-alpha2). |
 | [SilentGallery](SilentGallery/) | 1.0-beta1 | 12+ | Private encrypted vault for photos, videos, audio, text files and notes. [Signed APK](https://github.com/dziurawiec77/SilentSuite/releases/tag/SilentGallery-v1.0-beta1). |

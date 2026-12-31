@@ -1,8 +1,10 @@
 # SilentNote 1.3.0
 
-**Made by Maxi and Dżipiti Kapela**
+**Made by Maxi & Dżipiti Kapela**
 
-[Pobierz podpisany APK w Releases](https://github.com/dziurawiec77/SilentSuite/releases/tag/SilentNote-v1.3.0).
+[Pobierz podpisaną wersję 1.3.0 (pre-release)](https://github.com/dziurawiec77/SilentSuite/releases/tag/SilentNote-v1.3.0). [Poprzednie wydanie stabilne 1.2.0](https://github.com/dziurawiec77/SilentSuite/releases/tag/SilentNote-v1.2.0).
+
+1.3.0: kompilacja, 34 testy JVM, 30 testów Robolectric (API 33/35/36), lint bez błędów i weryfikacja podpisu APK zaliczone. Pełny test aktualizacji na emulatorze i pozytywny test biometrii nie są jeszcze potwierdzone; zobacz [PUBLICATION-NOTE.md](PUBLICATION-NOTE.md).
 
 Polski notes na Androida 13 i nowsze wersje. Zapisuje notatki w zaszyfrowanym pliku na urządzeniu. Nie wymaga konta, dostępu do internetu ani zgody na odczyt pamięci całego telefonu.
 
@@ -25,7 +27,7 @@ An offline encrypted notebook for Android 13+. Version 1.3.0 adds optional devic
 **Zachowaj starą aplikację, dopóki nie sprawdzisz treści w nowej.** Lokalne wydanie 1.2.0 ma identyfikator `pl.silentnote.local`. Wcześniejszy lokalny pakiet 1.1.0 miał identyfikator `pl.silentnote.beta110`. Android przechowuje ich dane osobno.
 
 1. W starym notesie wejdź w ustawienia i wybierz **Eksportuj .snote**. Wskaż nowy plik lokalny lub USB. Ponownie odblokuj notes, potwierdź zapis i poczekaj na komunikat o sprawdzeniu kopii.
-2. Zainstaluj SilentNote 1.2.0. Na ekranie startowym wybierz **Przywróć kopię**, wskaż plik i podaj hasło obowiązujące w chwili eksportu.
+2. Zainstaluj aktualne podpisane wydanie SilentNote. Na ekranie startowym wybierz **Przywróć kopię**, wskaż plik i podaj hasło obowiązujące w chwili eksportu.
 3. Porównaj liczbę wpisów, potwierdź przywrócenie i sprawdź kilka notatek, foldery oraz kosz. Zablokuj notes i otwórz go jeszcze raz.
 4. Zachowaj sprawdzoną kopię w bezpiecznym miejscu. Nie usuwaj starej aplikacji, jeśli import się nie udał.
 
