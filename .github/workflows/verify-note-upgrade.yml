@@ -2,7 +2,7 @@ name: Verify SilentNote signed in-place upgrade
 on:
   push:
     branches: [release-silentnote-1.3.0]
-    paths: ['release-assets/**']
+    paths: ['release-assets/**', '.github/workflows/verify-note-upgrade.yml']
 permissions:
   contents: read
 jobs:
@@ -40,12 +40,23 @@ jobs:
           set -euo pipefail
           export PATH="$ANDROID_HOME/emulator:$ANDROID_HOME/platform-tools:$PATH"
           image="system-images;android-${{ matrix.api }};google_apis;x86_64"
-          sdkmanager emulator "$image"
+          sdkmanager "$image"
+          emulator -version
+          emulator -accel-check || true
+          ls -l /dev/kvm
+          df -h /
           echo no | avdmanager create avd --force -n trial -k "$image"
           sudo setfacl -m u:"$USER":rw /dev/kvm
-          emulator -avd trial -port 5554 -no-window -no-audio -no-snapshot -gpu swiftshader_indirect -no-boot-anim > /tmp/sn-emulator.log 2>&1 &
-          trap 'adb -s emulator-5554 emu kill || true' EXIT
-          timeout 300 adb -s emulator-5554 wait-for-device
+          emulator -avd trial -port 5554 -no-window -no-audio -no-snapshot -gpu swiftshader -no-boot-anim -no-metrics -memory 2048 -cores 2 -camera-back none > emulator.log 2>&1 &
+          pid=$!
+          trap 'adb -s emulator-5554 emu kill || true; tail -150 emulator.log' EXIT
+          adb start-server
+          for i in $(seq 1 90); do
+            kill -0 "$pid" || { echo 'Emulator exited before adb connected'; exit 1; }
+            if [ "$(adb -s emulator-5554 get-state 2>/dev/null || true)" = device ]; then break; fi
+            sleep 2
+          done
+          test "$(adb -s emulator-5554 get-state)" = device
           timeout 360 bash -c 'until adb -s emulator-5554 shell getprop sys.boot_completed | grep -q 1; do sleep 3; done'
           adb -s emulator-5554 shell input keyevent 82
           python3 release-assets/verify-upgrade.py --serial emulator-5554 --old release-assets/SilentNote-1.2.0.apk --new release-assets/SilentNote-1.3.0.apk | tee upgrade.txt
@@ -54,5 +65,7 @@ jobs:
         if: always()
         with:
           name: upgrade-${{ matrix.api }}
-          path: upgrade.txt
+          path: |
+            upgrade.txt
+            emulator.log
           retention-days: 1
