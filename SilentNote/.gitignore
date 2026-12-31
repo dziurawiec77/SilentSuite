@@ -17,3 +17,6 @@ notes.bin
 notes.new
 final.txt
 __pycache__/
+
+# Local biometric envelope; never commit device data.
+biometric.bin*

@@ -3,6 +3,10 @@ package pl.silentnote
 import android.app.Activity
 import android.content.*
 import android.graphics.Color
+import android.hardware.biometrics.BiometricManager
+import android.hardware.biometrics.BiometricPrompt
+import android.os.CancellationSignal
+import javax.crypto.Cipher
 import android.graphics.drawable.GradientDrawable
 import android.net.Uri
 import android.os.Bundle
@@ -34,6 +38,14 @@ class MainActivity:Activity() {
     private lateinit var status:TextView
     private var back:()->Unit={ finish() }
     private var busy=false
+    private val biometric by lazy { BiometricAccess(this) }
+    private var foreground=false
+    private var bioSignal:CancellationSignal?=null
+    private fun cancelBiometric() {
+        val old=bioSignal
+        bioSignal=null // invalidate callback before cancelling
+        old?.cancel()
+    }
     private var pending:Pair<Int,Uri>?=null
     private var candidate:Pair<Vault,Book>?=null
     private var encrypted:ByteArray?=null
@@ -77,8 +89,11 @@ class MainActivity:Activity() {
                 field is EditText && field.length()>0
             }) main.postDelayed(timeout,book.timeout*1000L)
     }
-    override fun onPause() { lock(); super.onPause() }
+    override fun onResume() { super.onResume(); foreground=true }
+    override fun onPause() { foreground=false; lock(); super.onPause() }
     override fun onDestroy() {
+        foreground=false
+        cancelBiometric()
         unregisterReceiver(screen)
         cancelSearch()
         finder.shutdownNow()
@@ -87,6 +102,7 @@ class MainActivity:Activity() {
         super.onDestroy()
     }
     private fun lock(afterPick:Pair<Int,Uri>?=null) {
+        cancelBiometric()
         pending=afterPick
         cancelSearch()
         searchJob=null
@@ -294,14 +310,142 @@ class MainActivity:Activity() {
         (confirm?:pass).setOnEditorActionListener { _,action,_ ->
             if(action==EditorInfo.IME_ACTION_DONE) { enter.performClick(); true } else false
         }
+        if(existing && biometric.configured()) {
+            if(biometric.available()) button("Odblokuj biometrycznie",id=R.drawable.ic_lock) {
+                pass.text.clear()
+                unlockBiometric()
+            } else label("Biometria niedostępna. Użyj hasła głównego.")
+        }
         if(!existing) {
             cloud()
             button("Przywróć kopię") { pick(2) }
         }
     }
+
+    /** The system prompt must authorize the actual per-operation cipher.
+     * Late callbacks after screen-off, lock, backgrounding or destruction are ignored. */
+    private fun promptBiometric(cipher:Cipher,title:String,success:(Cipher)->Unit) {
+        if(!foreground) { busy=false; return }
+        cancelBiometric()
+        val signal=CancellationSignal()
+        bioSignal=signal
+        window.insetsController?.hide(WindowInsets.Type.ime())
+        val callbacks=object:BiometricPrompt.AuthenticationCallback() {
+            private fun active()=foreground && bioSignal===signal && !signal.isCanceled
+            override fun onAuthenticationError(code:Int,message:CharSequence) {
+                if(!active()) return
+                bioSignal=null
+                busy=false
+                error("Nie ukończono biometrii. Użyj hasła głównego lub spróbuj ponownie.")
+            }
+            override fun onAuthenticationSucceeded(result:BiometricPrompt.AuthenticationResult) {
+                if(!active()) return
+                bioSignal=null
+                val authorised=result.cryptoObject?.cipher
+                if(authorised==null || authorised!==cipher ||
+                    result.authenticationType!=BiometricPrompt.AUTHENTICATION_RESULT_TYPE_BIOMETRIC) {
+                    busy=false
+                    error("Nie potwierdzono operacji biometrycznej. Użyj hasła.")
+                    return
+                }
+                success(authorised)
+            }
+        }
+        try {
+            BiometricPrompt.Builder(this)
+                .setTitle(title)
+                .setSubtitle("SilentNote • użyj biometrii urządzenia")
+                .setAllowedAuthenticators(BiometricManager.Authenticators.BIOMETRIC_STRONG)
+                .setConfirmationRequired(true)
+                .setNegativeButton("Anuluj",mainExecutor) { _,_ ->
+                    if(bioSignal===signal) {
+                        cancelBiometric()
+                        busy=false
+                        showStatus("Anulowano. Hasło nadal działa.")
+                    }
+                }
+                .build().authenticate(BiometricPrompt.CryptoObject(cipher),signal,mainExecutor,callbacks)
+        } catch(e:Exception) {
+            if(bioSignal===signal) {
+                cancelBiometric()
+                busy=false
+                error("Biometria niedostępna. Użyj hasła głównego.")
+            }
+        }
+    }
+    private fun unlockBiometric() {
+        busy=true
+        showStatus("Sprawdzanie biometrii…")
+        model.work({ biometric.prepareUnlock(model.store.read()) }) { prepared ->
+            prepared.onFailure {
+                busy=false
+                error("Biometria niedostępna lub zmieniona. Użyj hasła i skonfiguruj ją ponownie w ustawieniach.")
+            }
+            prepared.onSuccess { attempt ->
+                promptBiometric(attempt.cipher,"Odblokuj notes") { cipher ->
+                    model.work({ Vault.openWithBiometrics(model.store.read(),attempt.record,cipher) },
+                        { it.first.close() }) { result ->
+                        busy=false
+                        result.onSuccess {
+                            adopt(it)
+                            if(pending!=null) transfer() else list()
+                        }.onFailure { error("Nie udało się otworzyć notesu biometrycznie. Użyj hasła.") }
+                    }
+                }
+            }
+        }
+    }
+    private fun biometricSettings() {
+        val configured=biometric.configured()
+        val available=biometric.available()
+        label(if(configured) "Biometria skonfigurowana na tym urządzeniu." else "Biometria wyłączona.")
+        if(!available) label("Wymagana jest silna biometria zarejestrowana w ustawieniach Androida.")
+        if(available) button(if(configured) "Skonfiguruj biometrię ponownie" else "Włącz biometrię") {
+            page("Odblokowanie biometryczne") { settings() }
+            label("Potwierdź obecne hasło notesu, a następnie biometrię w oknie Androida. Hasło pozostaje niezbędne do kopii zapasowych.")
+            if(configured) label("Ponowna konfiguracja zastąpi wcześniejszy dostęp biometryczny.")
+            val pass=field("Obecne hasło",password=true)
+            button("Potwierdź hasło i włącz",primary=true) {
+                val p=pass.secret()
+                busy=true
+                showStatus("Sprawdzanie hasła…")
+                model.work({
+                    try { Vault.open(p,model.store.read()).first.close() }
+                    finally { p.fill(' ') }
+                    biometric.prepareEnrollment()
+                }) { result ->
+                    result.onFailure {
+                        busy=false
+                        error("Nie udało się skonfigurować biometrii. Sprawdź hasło i ustawienia Androida.")
+                    }
+                    result.onSuccess { cipher ->
+                        promptBiometric(cipher,"Włącz odblokowanie biometryczne") { authorised ->
+                            model.finishBiometricEnrollment(biometric,authorised) { saved ->
+                                busy=false
+                                if(saved.isSuccess) {
+                                    settings()
+                                    showStatus("Biometria włączona. Zachowaj hasło główne.")
+                                } else error("Nie udało się włączyć biometrii. Hasło nadal działa.")
+                            }
+                        }
+                    }
+                }
+            }
+            button("Wróć") { settings() }
+        }
+        if(configured) button("Wyłącz biometrię") {
+            busy=true
+            model.work({ biometric.disable() }) {
+                busy=false
+                settings()
+                if(it.isSuccess) showStatus("Biometria wyłączona. Hasło nadal działa.")
+                else error("Nie potwierdzono usunięcia klucza biometrycznego. Użyj hasła.")
+            }
+        }
+    }
     private fun fresh(p:CharArray,b:Book):Pair<Vault,Book> {
         val key=Vault.create(p)
-        try { model.store.commit(key.seal(b)) }
+        try { biometric.disable(); model.store.commit(key.seal(b)) }
         catch(e:Throwable) { key.close(); throw e }
         return key to b
     }
@@ -583,6 +727,8 @@ class MainActivity:Activity() {
                 }
             }
         }
+        section("Odblokowanie biometryczne")
+        biometricSettings()
         section("Kopie zapasowe")
         cloud()
         button("Eksportuj .snote") { pick(1) }
@@ -670,6 +816,8 @@ class MainActivity:Activity() {
             busy=true
             model.work({
                 check(existing || !model.store.exists())
+                // A restored snapshot may use the same header; revoke explicitly.
+                biometric.disable()
                 model.store.commit(bytes)
             }) {
                 busy=false

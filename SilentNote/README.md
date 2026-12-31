@@ -1,16 +1,26 @@
-# SilentNote 1.2.0
+# SilentNote 1.3.0
 
 **Made by Maxi and Dżipiti Kapela**
 
-[Pobierz podpisany APK w Releases](https://github.com/dziurawiec77/SilentSuite/releases/tag/SilentNote-v1.2.0).
+[Pobierz podpisany APK w Releases](https://github.com/dziurawiec77/SilentSuite/releases/tag/SilentNote-v1.3.0).
 
 Polski notes na Androida 13 i nowsze wersje. Zapisuje notatki w zaszyfrowanym pliku na urządzeniu. Nie wymaga konta, dostępu do internetu ani zgody na odczyt pamięci całego telefonu.
 
 ![Wizualizacja dwóch motywów z przykładowymi notatkami](docs/motywy.png)
 
-Po pierwszej instalacji notes jest pusty. Wersję sprawdzisz u dołu ekranu ustawień.
+Po pierwszej instalacji notes jest pusty. Wersję sprawdzisz u dołu ekranu ustawień. Jedyne uprawnienie aplikacji to USE_BIOMETRIC; nie ma uprawnień sieciowych.
 
-## Przenoszenie notatek z wcześniejszej wersji
+## Aktualizacja publicznego wydania 1.2.0 → 1.3.0
+
+Publiczne pakiety mają ten sam identyfikator `pl.silentnote` i wymagają tego samego certyfikatu wydawcy. Kod wersji rośnie z 10200 do 10300. Zainstaluj podpisany APK jako aktualizację, bez odinstalowywania. Wcześniej wyeksportuj i sprawdź kopię .snote. Biometria jest domyślnie wyłączona, dotychczasowe hasło i format danych działają bez migracji.
+
+W **Ustawienia → Odblokowanie biometryczne** wybierz „Włącz biometrię”, potwierdź hasło notesu i silną biometrię Androida. Po zablokowaniu możesz użyć przycisku „Odblokuj biometrycznie” lub hasła. Hasło jest nadal potrzebne do kopii oraz ponownej konfiguracji po zmianie biometrii. Zmiana hasła lub potwierdzone odtworzenie kopii wyłącza biometrię; nie jest ona przenoszona między urządzeniami.
+
+## English summary
+
+An offline encrypted notebook for Android 13+. Version 1.3.0 adds optional device-local strong biometric unlock through Android Keystore and the system BiometricPrompt. The existing master password and encrypted .snote format remain unchanged. Back up your notebook before updating. Biometric access is not part of portable backups and must be enabled again after a password change, restore, or biometric enrollment change.
+
+## Przenoszenie notatek z lokalnych wcześniejszych wersji
 
 **Zachowaj starą aplikację, dopóki nie sprawdzisz treści w nowej.** Lokalne wydanie 1.2.0 ma identyfikator `pl.silentnote.local`. Wcześniejszy lokalny pakiet 1.1.0 miał identyfikator `pl.silentnote.beta110`. Android przechowuje ich dane osobno.
 
@@ -44,7 +54,7 @@ python3 ci/check.py app/build/outputs/apk/debug/app-debug.apk debug
 python3 ci/check.py app/build/outputs/apk/release/app-release-unsigned.apk unsigned
 ```
 
-W pliku `VERSION` podaj numer w formacie `major.minor.patch`. Dwa ostatnie człony mają zakres od 0 do 99. Gradle i narzędzia CI obliczają kod według wzoru `major × 10000 + minor × 100 + patch`. Dla 1.2.0 wynikiem jest 10200. Zmiana numeru odbywa się w jednym pliku. Każda kompilacja tej samej wersji ma ten sam kod.
+W pliku `VERSION` podaj numer w formacie `major.minor.patch`. Dwa ostatnie człony mają zakres od 0 do 99. Gradle i narzędzia CI obliczają kod według wzoru `major × 10000 + minor × 100 + patch`. Dla 1.3.0 wynikiem jest 10300. Zmiana numeru odbywa się w jednym pliku. Każda kompilacja tej samej wersji ma ten sam kod.
 
 | Wariant | Identyfikator | Zastosowanie |
 |---|---|---|

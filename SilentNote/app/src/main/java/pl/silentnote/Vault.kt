@@ -4,6 +4,7 @@ import java.io.*
 import java.nio.ByteBuffer
 import java.nio.file.*
 import java.security.SecureRandom
+import java.security.MessageDigest
 import javax.crypto.Cipher
 import javax.crypto.spec.*
 import org.bouncycastle.crypto.generators.Argon2BytesGenerator
@@ -99,6 +100,13 @@ private fun crypt(mode:Int,key:ByteArray,iv:ByteArray,aad:ByteArray,input:ByteAr
     cipher.updateAAD(aad)
     return cipher.doFinal(input)
 }
+internal fun vaultHeader(file:ByteArray):ByteArray {
+    require(file.size in 136..LIMIT && file.copyOf(20).contentEquals(prefix))
+    return file.copyOfRange(0,96)
+}
+internal fun vaultBinding(header:ByteArray):ByteArray =
+    MessageDigest.getInstance("SHA-256").digest(header)
+
 class Vault private constructor(private val key:ByteArray,private val header:ByteArray):Closeable {
     private var closed=false
     fun seal(book:Book):ByteArray {
@@ -107,6 +115,16 @@ class Vault private constructor(private val key:ByteArray,private val header:Byt
         val raw=book.encode()
         return try { header+iv+crypt(Cipher.ENCRYPT_MODE,key,iv,header+iv,raw) }
         finally { raw.fill(0) }
+    }
+    // Only the authenticated cryptographic operation may receive the data key.
+    // The existing password envelope and every .snote byte are left unchanged.
+    internal fun wrapForBiometrics(cipher:Cipher, currentHeader:ByteArray):BiometricEnvelope {
+        check(!closed)
+        require(MessageDigest.isEqual(header,currentHeader))
+        val iv=checkNotNull(cipher.iv)
+        require(iv.size==12)
+        cipher.updateAAD(header)
+        return BiometricEnvelope(vaultBinding(header),iv,cipher.doFinal(key))
     }
     override fun close() { key.fill(0); closed=true }
     companion object {
@@ -122,14 +140,25 @@ class Vault private constructor(private val key:ByteArray,private val header:Byt
             finally { k.fill(0) }
         }
         fun open(pass:CharArray,file:ByteArray):Pair<Vault,Book> {
-            require(file.size in 136..LIMIT && file.copyOf(20).contentEquals(prefix))
+            val header=vaultHeader(file)
             fun part(a:Int,b:Int)=file.copyOfRange(a,b)
             val k=derive(pass,part(20,36))
             val data=try { crypt(Cipher.DECRYPT_MODE,k,part(36,48),part(0,48),part(48,96)) }
                 finally { k.fill(0) }
+            return openWithKey(file,header,data)
+        }
+        internal fun openWithBiometrics(file:ByteArray,record:BiometricEnvelope,cipher:Cipher):Pair<Vault,Book> {
+            val header=vaultHeader(file)
+            require(record.matches(header) && MessageDigest.isEqual(record.iv,cipher.iv))
+            cipher.updateAAD(header)
+            return openWithKey(file,header,cipher.doFinal(record.wrapped))
+        }
+        private fun openWithKey(file:ByteArray,header:ByteArray,data:ByteArray):Pair<Vault,Book> {
             try {
-                val raw=crypt(Cipher.DECRYPT_MODE,data,part(96,108),part(0,108),part(108,file.size))
-                return try { Vault(data,part(0,96)) to Book.decode(raw) } finally { raw.fill(0) }
+                require(data.size==32)
+                val raw=crypt(Cipher.DECRYPT_MODE,data,file.copyOfRange(96,108),
+                    file.copyOfRange(0,108),file.copyOfRange(108,file.size))
+                return try { Vault(data,header) to Book.decode(raw) } finally { raw.fill(0) }
             } catch(e:Throwable) { data.fill(0); throw e }
         }
     }

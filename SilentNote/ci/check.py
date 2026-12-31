@@ -8,7 +8,7 @@ check(variant in ("local","release","unsigned","debug"))
 root=ET.fromstring(subprocess.check_output(["apkanalyzer","manifest","print",apk]))
 a="{http://schemas.android.com/apk/res/android}"
 check(root.tag=="manifest" and root.get("package")=="pl.silentnote"+{"debug":".debug","local":".local"}.get(variant,""))
-check(not any(e.tag.split("}")[-1].startswith("uses-permission") for e in root.iter()))
+check([e.get(a+"name") for e in root.iter() if e.tag.split("}")[-1].startswith("uses-permission")]==["android.permission.USE_BIOMETRIC"])
 check(root.get(a+"versionName")==NAME and root.get(a+"versionCode")==str(CODE))
 sdk=root.find("uses-sdk")
 check(sdk.get(a+"minSdkVersion")=="33" and sdk.get(a+"targetSdkVersion")=="36")

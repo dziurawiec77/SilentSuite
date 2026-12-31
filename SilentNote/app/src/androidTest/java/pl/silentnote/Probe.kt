@@ -138,6 +138,8 @@ class Probe: Instrumentation() {
             await(title)
             stage("settings")
             tap("Ustawienia i kopie")
+            await("Biometria wyłączona.")
+            check(!File(targetContext.noBackupFilesDir,"biometric.bin").exists())
             tap("Tekst • 18 sp")
             await("Tekst • 22 sp")
             tap("Blokada po 60 s")

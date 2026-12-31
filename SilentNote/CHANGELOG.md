@@ -1,3 +1,10 @@
+# SilentNote 1.3.0 · 31 grudnia 2026
+
+- Optional strong biometric unlock with device-local Android Keystore key and system prompt; password remains available.
+- Version code 10300, unchanged application ID and .snote v1 format.
+- Biometric access is off by default and revoked on password change or confirmed restore. No network permissions or trackers added.
+- Added encrypted-envelope regression checks and password-only existing notebook UI check.
+
 # SilentNote 1.2.0 · 28 grudnia 2026
 
 - Numer aplikacji, kod Androida i nazwy plików wynikają z pliku VERSION. Ustawienia pokazują bieżącą wersję.

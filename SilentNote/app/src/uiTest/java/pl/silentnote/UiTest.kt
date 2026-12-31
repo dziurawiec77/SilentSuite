@@ -108,6 +108,27 @@ class UiTest {
     }
     @After fun finish() { controller.pause().stop().destroy(); loop.idle() }
 
+    @Test fun existingNotebookRemainsPasswordProtectedWithoutOptIn() {
+        val existing=Book(listOf(Note("Istniejąca notatka","Zachowana treść","Folder",true)),22,120)
+        val bytes=Vault.create(pass.toCharArray()).use { it.seal(existing) }
+        store.commit(bytes)
+        controller.pause().stop()
+        controller.restart().start().resume().visible()
+        await("Odblokuj")
+        assertNull(view("Odblokuj biometrycznie"))
+        unlock()
+        await("Istniejąca notatka")
+        assertArrayEquals(bytes,store.read())
+        press("Ustawienia i kopie")
+        await("Biometria wyłączona.")
+        assertFalse(File(app.noBackupFilesDir,"biometric.bin").exists())
+        press("Zablokuj")
+        await("Odblokuj")
+        unlock()
+        await("Istniejąca notatka")
+        assertEquals(existing,read())
+    }
+
     @Test fun gateEditPinSearchTrashRestoreAndDelete() {
         assertTrue(app.window.attributes.flags and WindowManager.LayoutParams.FLAG_SECURE!=0)
         press("Zmień motyw")

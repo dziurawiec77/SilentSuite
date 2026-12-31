@@ -57,6 +57,12 @@ class NotebookModel(val store: Store, private val ui: UiQueue, private val disk:
         }
     }
 
+    internal fun finishBiometricEnrollment(access:BiometricAccess,cipher:javax.crypto.Cipher,done:(Result<Unit>)->Unit) {
+        val session=checkNotNull(vault)
+        check(!dirty && current==null)
+        work({ access.finishEnrollment(session,cipher,store.read()) },done=done)
+    }
+
     // Settings, delete and restore start with a clean book. Only expose a committed change.
     fun transact(next: Book, done: (Boolean) -> Unit) {
         val session = checkNotNull(vault)
