@@ -6,6 +6,7 @@ import android.security.keystore.KeyGenParameterSpec
 import android.security.keystore.KeyProperties
 import android.util.AtomicFile
 import java.io.File
+import java.io.DataInputStream
 import java.security.KeyStore
 import javax.crypto.Cipher
 import javax.crypto.KeyGenerator
@@ -15,9 +16,10 @@ import javax.crypto.spec.GCMParameterSpec
 /** All Keystore and record I/O is called on NotebookModel's serial disk queue.
  * No biometric templates or plaintext passwords/data keys are stored here. */
 internal class BiometricAccess(private val context:Context) {
-    private val record=AtomicFile(File(context.noBackupFilesDir,"biometric.bin"))
+    private val file=File(context.noBackupFilesDir,"biometric.bin")
+    private val record=AtomicFile(file)
     private val alias="SilentNote.biometric.v1"
-    fun configured()=record.exists()
+    fun configured()=file.exists() || File(file.path+".bak").exists()
     fun available()=runCatching {
         context.getSystemService(BiometricManager::class.java)
             .canAuthenticate(BiometricManager.Authenticators.BIOMETRIC_STRONG)==BiometricManager.BIOMETRIC_SUCCESS
@@ -30,7 +32,7 @@ internal class BiometricAccess(private val context:Context) {
         if(!configured()) return
         val removed=runCatching { keys().deleteEntry(alias) }
         record.delete()
-        check(!record.exists())
+        check(!configured())
         removed.getOrThrow()
     }
 
@@ -60,17 +62,20 @@ internal class BiometricAccess(private val context:Context) {
             out.write(wrapped.encode())
             record.finishWrite(out)
         } catch(e:Throwable) { record.failWrite(out); throw e }
-        check(record.openRead().use { it.readNBytes(BiometricEnvelope.SIZE+1) }
-            .contentEquals(wrapped.encode()))
+        check(readRecordBytes().contentEquals(wrapped.encode()))
+    }
+
+    private fun readRecordBytes()=DataInputStream(record.openRead()).use {
+        ByteArray(BiometricEnvelope.SIZE).also { data ->
+            it.readFully(data)
+            require(it.read()==-1)
+        }
     }
 
     class Unlock(val cipher:Cipher,val record:BiometricEnvelope)
     fun prepareUnlock(file:ByteArray):Unlock {
         check(available())
-        val envelope=record.openRead().use {
-            // Fixed size, reject trailing data and avoid reading arbitrary amounts.
-            BiometricEnvelope.decode(it.readNBytes(BiometricEnvelope.SIZE+1))
-        }
+        val envelope=BiometricEnvelope.decode(readRecordBytes())
         require(envelope.matches(vaultHeader(file)))
         val key=keys().getKey(alias,null) as? SecretKey ?: error("No biometric key")
         val cipher=Cipher.getInstance("AES/GCM/NoPadding").apply {
