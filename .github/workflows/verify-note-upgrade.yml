@@ -1,0 +1,58 @@
+name: Verify SilentNote signed in-place upgrade
+on:
+  push:
+    branches: [release-silentnote-1.3.0]
+    paths: ['release-assets/**']
+permissions:
+  contents: read
+jobs:
+  upgrade:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        api: [33, 35]
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: SDK
+        working-directory: SilentNote
+        run: bash ci/setup.sh
+      - name: Verify the exact signed APKs
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd release-assets
+          gh release download SilentNote-v1.2.0 --repo dziurawiec77/SilentSuite --pattern SilentNote-1.2.0.apk
+          echo "26a2b75b172abcc465bde193f4ce4d6c9cce7076a66fac1d45907236f9a56041  SilentNote-1.2.0.apk" | sha256sum -c
+          sha256sum -c SilentNote-1.3.0.apk.sha256
+          for apk in SilentNote-1.2.0.apk SilentNote-1.3.0.apk; do
+            apksigner verify --verbose --print-certs "$apk" | tee "$apk.signature.txt"
+            grep -q '6c49f79ed08bcb7327d118e149d83f9fb7de05cad86ce0400645b12b01f3a338' "$apk.signature.txt"
+            zipalign -c -P 16 4 "$apk"
+          done
+          cd ../SilentNote
+          python3 ci/check.py ../release-assets/SilentNote-1.3.0.apk release
+      - name: Boot dedicated Android emulator and verify upgrade
+        run: |
+          set -euo pipefail
+          export PATH="$ANDROID_HOME/emulator:$ANDROID_HOME/platform-tools:$PATH"
+          image="system-images;android-${{ matrix.api }};google_apis;x86_64"
+          sdkmanager emulator "$image"
+          echo no | avdmanager create avd --force -n trial -k "$image"
+          sudo setfacl -m u:"$USER":rw /dev/kvm
+          emulator -avd trial -port 5554 -no-window -no-audio -no-snapshot -gpu swiftshader_indirect -no-boot-anim > /tmp/sn-emulator.log 2>&1 &
+          trap 'adb -s emulator-5554 emu kill || true' EXIT
+          timeout 300 adb -s emulator-5554 wait-for-device
+          timeout 360 bash -c 'until adb -s emulator-5554 shell getprop sys.boot_completed | grep -q 1; do sleep 3; done'
+          adb -s emulator-5554 shell input keyevent 82
+          python3 release-assets/verify-upgrade.py --serial emulator-5554 --old release-assets/SilentNote-1.2.0.apk --new release-assets/SilentNote-1.3.0.apk | tee upgrade.txt
+          grep -q 'UPGRADE PASS' upgrade.txt
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: upgrade-${{ matrix.api }}
+          path: upgrade.txt
+          retention-days: 1
