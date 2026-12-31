@@ -1,0 +1,25 @@
+name: Publish signed SilentNote 1.3.0
+on:
+  push:
+    branches: [release-silentnote-1.3.0]
+    paths: ['.github/workflows/publish-note.yml']
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Confirm exact signed output and publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          cd release-assets
+          echo "164e1b649e27af44c6e3dad81df7f8ac324153918226d1f46848e09bb344f852  SilentNote-1.3.0.apk" | sha256sum -c
+          sha256sum -c SilentNote-1.3.0.apk.sha256
+          gh release create SilentNote-v1.3.0 SilentNote-1.3.0.apk SilentNote-1.3.0.apk.sha256 --repo dziurawiec77/SilentSuite --target 8e34f6caa90b6af774abe763d84be6a9c937351e --title "SilentNote 1.3.0" --notes-file ../release-notes/SilentNote-1.3.0.md --prerelease --latest=false
+          gh release view SilentNote-v1.3.0 --repo dziurawiec77/SilentSuite --json url,isPrerelease,assets,tagName
