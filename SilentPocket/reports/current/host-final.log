@@ -1,0 +1,38 @@
+Offline privacy text matches both policies: PASS
+Manifest source: PASS
+Resources: 25 XML files, 305 EN/PL pairs, adaptive icon and backup rules: PASS
+Direct dependency definitions: 25 modules: PASS
+Primary text contrast: 15 theme pairs at 4.5:1 or above: PASS
+Migration SQL preserves stage 1 rows: PASS
+SQLite transaction rolls back replacement and pending preferences on interruption: PASS
+Source privacy declarations, PDF isolation and generic notification: PASS
+Manifest guard rejects 5 deliberately inconsistent source fixtures: PASS
+SQLite reminder filtering, guarded update, rollback and replacement cleanup: PASS
+Store dimensions, PNG depth, colour modes and size of 7 files: PASS
+Unique nonempty string resources: PASS
+Independent SPBK frame model, 32 MiB + 19, hash and no marker in ciphertext: PASS
+Wrong password, first/middle/end changes, appended byte and missing terminal rejected: PASS
+AES-256-GCM known answer: PASS
+AES-256-GCM round trip: PASS
+GCM rejects a damaged tag: PASS
+GCM rejects incorrect associated data: PASS
+PBKDF2-HMAC-SHA-256 known answer: PASS
+Vault wire format matches independent AES-GCM vector: PASS
+Authenticated final record: PASS
+Vault stream model round trip: PASS
+Final record rejects changed order: PASS
+Six test groups match the 10 Android source methods. Mock summaries: PASS
+Runner parser only, mock ADB, physical-device-id PASS
+Runner parser only, mock ADB, unsupported-SDK PASS
+Runner parser only, mock ADB, boot-pending PASS
+Runner parser only, mock ADB, existing-package PASS
+Runner parser only, mock ADB, incomplete PASS
+Runner parser only, mock ADB, skipped PASS
+Runner parser only, mock ADB, duplicate PASS
+Runner parser only, mock ADB, unexpected PASS
+Runner parser only, mock ADB, reversed PASS
+Runner parser only, mock ADB, interrupted PASS
+Runner parser only, mock ADB, complete-api-33 PASS
+Runner parser only, mock ADB, complete-api-35 PASS
+Group runner, mock ADB, clean install, existing package, APK digest and method selection: PASS
+Syntax of Python and shell tools: PASS

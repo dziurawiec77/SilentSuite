@@ -1,0 +1,25 @@
+SilentPocket 1.0.4-beta1 • 30 December 2026
+AAB structural validation with bundletool 1.18.3 and merged manifest review passed.
+AAB JAR signature verified. The self-signed release certificate matches signer.sha256.
+DEX and 16 native libraries compared byte-for-byte between APK and AAB.
+Repeat signing of the same unsigned APK from a restored keystore produced byte-identical APKs.
+A deliberately mismatched expected certificate was rejected by the verifier.
+
+Bundletool build-apks and extract-apks on two synthetic device specifications.
+Test-only splits were unsigned and discarded after ZIP integrity and alignment checks.
+Both contained com.silentpocket.app 1.0.4-beta1 code 7, minSdk 33 and targetSdk 37.
+These checks do not install or launch the app.
+
+Bundletool ARM64, Android API 33 (320 dpi), pl-PL and en-US, 5 splits
+base-arm64_v8a.apk
+base-en.apk
+base-master.apk
+base-pl.apk
+base-xhdpi.apk
+
+Bundletool ARM64, Android API 35 (420 dpi), pl-PL and en-US, 5 splits
+base-arm64_v8a.apk
+base-en.apk
+base-master.apk
+base-pl.apk
+base-xxhdpi.apk

@@ -1,0 +1,50 @@
+Android 13 • AOSP ATD x86_64 TE1A.220922.034
+Android 15 • AOSP ATD x86_64 AE3A.240806.019
+Emulator 37.3.10, software CPU, instruction-based clock. No physical devices.
+Release SHA-256 110068f8223523e7abb47c6984a0d52bbd4e9d214d9baeabc4661006e8049418
+Both installations matched the release hash. The launcher resumed MainActivity. The setup title, two text inputs and create button were visible.
+
+Separate fresh debug installations, per-method results
+API 33 | API 35 | Group | Class and method
+PASS | PASS | ui | com.silentpocket.app.NotebookUiTest#firstRunNotesLockThemesAndNavigation
+PASS | PASS | fast | com.silentpocket.app.StorageInstrumentedTest#installedPackageDoesNotAskForNetworkOrAdvertisingPermissions
+PASS | PASS | fast | com.silentpocket.app.VaultInstrumentedTest#migratesVersionOneWithoutRewritingNotes
+PASS | PASS | storage | com.silentpocket.app.StorageInstrumentedTest#protectedNotebookSurvivesNewKeysSessionAndDetectsDamage
+PASS | PASS | storage | com.silentpocket.app.StorageInstrumentedTest#threeFailedAttemptsStartCredentialCooldown
+PASS | PASS | data | com.silentpocket.app.VaultInstrumentedTest#largeImportCancellationCopyExportAndDamagedBlob
+PASS | PASS | data | com.silentpocket.app.VaultInstrumentedTest#multiSelectIsAtomicAndTrashClearsAssociatedReminders
+PASS | pending | restore | com.silentpocket.app.VaultInstrumentedTest#portableRestoreWithNewKeystoreAndCancelledReplace
+PASS | PASS | media | com.silentpocket.app.VaultInstrumentedTest#offlineScanProducesTwoPdfPagesAndImagePreview
+PASS | PASS | media | com.silentpocket.app.VaultInstrumentedTest#exifOrientationAndDamagedPdfDoNotPreventNextPreview
+
+SHA-256 of separate debug APKs
+27a69096bdd735e3a9f82c8b2bc60d22d3dda74088afbbddb5ef40c716b111c3  app-debug-androidTest.apk
+5f00a06a14d3b0ea2a5c2870b89e8ab1b962b31623770c2c2bdd008d68f5ae34  app-debug.apk
+
+Fast group (2 methods per API) confirmed in the earlier run before the virtual machines were stopped.
+Its raw logs were lost when the workspace was reset. All subsequent complete groups are archived here.
+Runner times use the virtual clock and should not be used to predict speed on a phone.
+
+Verified AndroidJUnitRunner outputs
+59eabe7c5e0369446a1076c5049cb62ec84c2c0dfffeebfb7c720e3d1800a652  instrumentation-logs/api33-ui.txt
+04aa1e2240484ea6057a7ab3fb9ce4736a9073375a69f4a8edd1fed855cab379  instrumentation-logs/api33-media.txt
+585f04e614ec8bd61e3c21d1164aafd4f870aa7ed525b9c501739ea6bf3afb8e  instrumentation-logs/api33-data.txt
+39a0953f76f75c6ca39f00601546731c3c79484bec6451fbabf6cf4fa5a8808a  instrumentation-logs/api33-storage.txt
+b6ce61406fec8e4f8ff66ecd4b583fcf6560529e8df1e285f546568ba3630f5e  instrumentation-logs/api33-restore.txt
+14285f20be3b33bdb044931dfacfa61669658fa486b352c89e722ae666cf8d2c  instrumentation-logs/api35-ui.txt
+9fbaaf82c90d960d26b929e8aacd6ed53e20bf007998064b9f7bad762250805f  instrumentation-logs/api35-media.txt
+cb4511fb57c02ccb6a7b8d66da50b8ef036249c528618572324f61a0c858e6d4  instrumentation-logs/api35-data.txt
+e5156e35e135305658ba0f9966a44104e98033e3c3fcbc200756e99b3e7df7ed  instrumentation-logs/api35-storage.txt
+
+Independent release upgrade exercise
+Only the internal fixture used a lower version code (6). The original signing certificate
+and all payload entries apart from that manifest change were checked. The destination
+was the exact versionCode 7 release APK listed above. The test recorded the package UID
+and first installation time, created a protected note, locked the app and installed
+the update with adb install -r. The UID and installation time had to match.
+The original PIN had to reopen the saved title and body. Synthetic data only.
+API 33 • debug cases 10/10 • release in-place upgrade PASS
+API 35 • debug cases 9/10 • release in-place upgrade pending
+
+Final audit journal addendum (30 December 2026, stages 42–43)
+The API 33 fast cases passed again. API 35 portableRestoreWithNewKeystoreAndCancelledReplace finished OK (1 test) with method codes verified. Final instrumentation: 10/10 on API 33 and 10/10 on API 35. The raw logs above are the earlier stage-41 archive (15 of 20 methods); no additional raw log is claimed here. The API 35 release upgrade exercise remains unconfirmed.

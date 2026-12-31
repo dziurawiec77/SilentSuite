@@ -1,0 +1,22 @@
+SilentPocket 1.0.4-beta1 • 30 December 2026
+Full Gradle verification • JDK 21, Gradle 9.5.0, AGP 9.3.3, API 37.0 r2
+> Task :app:testDebugUnitTest
+> Task :app:testReleaseUnitTest
+> Task :app:assembleDebug UP-TO-DATE
+> Task :app:assembleDebugAndroidTest
+> Task :app:lintDebug
+> Task :app:lintRelease
+> Task :app:assembleRelease UP-TO-DATE
+> Task :app:bundleRelease UP-TO-DATE
+BUILD SUCCESSFUL in 8m
+162 actionable tasks: 17 executed, 145 up-to-date
+testDebugUnitTest • 24 JVM + 23 Robolectric API 33 + 23 Robolectric API 35. No skipped or failed tests.
+testReleaseUnitTest • 24 JVM + 23 Robolectric API 33 + 23 Robolectric API 35. No skipped or failed tests.
+debug • Android Lint • 0 fatal, 0 errors, 10 warnings, 0 informational
+release • Android Lint • 0 fatal, 0 errors, 8 warnings, 0 informational
+
+30 Dec 2026 • Subsequent debug instrumentation rebuild
+:app:assembleDebug and :app:assembleDebugAndroidTest • BUILD SUCCESSFUL
+Only the Android UI test changed under app/src. The production tree, release APK
+and host suites are unchanged. The test checks that the access button is on
+screen and enabled, and distinguishes form errors from expiry of a wait.

@@ -1,0 +1,11 @@
+Focused resource diagnostic, 30 December 2026 • debug runtime classpath
+
+The first-use UI scenario was invoked under the Compose rule with CloseGuard enabled. The check inspected ShadowCloseGuard.getErrors() after locking the model, destroying the test activity and closing AppServices.
+Earlier observation on API 33 and API 35: SQLiteConnection.close and SQLiteConnectionPool.close outstanding in the test fixture.
+Current observation: zero remaining SQLite resources on API 33 and API 35. No CloseGuard output in either focused run.
+JUnit version 4.13.2
+..
+Time: 58.464
+
+OK (2 tests)
+

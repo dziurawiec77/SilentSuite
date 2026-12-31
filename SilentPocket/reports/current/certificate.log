@@ -1,0 +1,18 @@
+Verifies
+Verified using v1 scheme (JAR signing): false
+Verified using v2 scheme (APK Signature Scheme v2): true
+Verified using v3 scheme (APK Signature Scheme v3): true
+Verified using v3.1 scheme (APK Signature Scheme v3.1): false
+Verified using v3.2 scheme (APK Signature Scheme v3.2): false
+Verified using v4 scheme (APK Signature Scheme v4): false
+Verified for SourceStamp: false
+Number of signers: 1
+V3.0 Signer: certificate DN: CN=SilentPocket Release, OU=SilentSuite, O=Maxi & Dżipiti Kapela, C=PL
+V3.0 Signer: certificate SHA-256 digest: 055e1113af8ee610172b6bf98733f2047672741a99bb15894ce79e2c1c5c0946
+V3.0 Signer: certificate SHA-1 digest: a7427ae586296b83173f8817b497ff23ad060401
+V3.0 Signer: certificate MD5 digest: 5925386a2ce017a88d47f0ed67d1aaae
+V3.0 Signer: key algorithm: RSA
+V3.0 Signer: key size (bits): 4096
+V3.0 Signer: public key SHA-256 digest: 780ca74a661d77d9ea5c948e064b96747d422ed457064a5e4ec25a83faca2525
+V3.0 Signer: public key SHA-1 digest: 0c75a20df548632fd4aff958a06f4ba5d933e6c2
+V3.0 Signer: public key MD5 digest: fea7326a66b6ee8ca51ed5910d4548c3

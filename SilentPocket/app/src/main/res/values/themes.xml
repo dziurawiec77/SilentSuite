@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="window_background">#F4F7F4</color>
+    <color name="launcher_background">#176B45</color>
+
+    <style name="Theme.SilentPocket" parent="Theme.AppCompat.DayNight.NoActionBar">
+        <item name="android:windowBackground">@color/window_background</item>
+        <item name="colorAccent">#176B45</item>
+    </style>
+
+    <style name="Theme.SilentPocket.Starting" parent="Theme.SplashScreen">
+        <item name="windowSplashScreenBackground">@color/window_background</item>
+        <item name="windowSplashScreenAnimatedIcon">@drawable/brand_badge</item>
+        <item name="postSplashScreenTheme">@style/Theme.SilentPocket</item>
+    </style>
+</resources>

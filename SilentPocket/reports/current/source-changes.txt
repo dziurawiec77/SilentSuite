@@ -1,0 +1,22 @@
+Production tree vs. release 1.0.3: 53 unchanged, 18 updated, 0 added, 1 removed
+Room schema snapshots, dependency versions and wrapper match 1.0.3: PASS
+- app/src/main/res/mipmap-anydpi-v33/ic_launcher.xml
+M app/src/main/java/com/silentpocket/app/SilentPocketApp.kt
+M app/src/main/java/com/silentpocket/app/backup/BackupRepository.kt
+M app/src/main/java/com/silentpocket/app/scan/ScanRepository.kt
+M app/src/main/java/com/silentpocket/app/ui/BackupPages.kt
+M app/src/main/java/com/silentpocket/app/ui/Components.kt
+M app/src/main/java/com/silentpocket/app/ui/MainViewModel.kt
+M app/src/main/java/com/silentpocket/app/ui/NotebookPages.kt
+M app/src/main/java/com/silentpocket/app/ui/PocketNavigation.kt
+M app/src/main/java/com/silentpocket/app/ui/PrivacyTools.kt
+M app/src/main/java/com/silentpocket/app/ui/ReminderUi.kt
+M app/src/main/java/com/silentpocket/app/ui/SettingsPages.kt
+M app/src/main/java/com/silentpocket/app/ui/VaultPages.kt
+M app/src/main/java/com/silentpocket/app/ui/VaultViewModel.kt
+M app/src/main/java/com/silentpocket/app/vault/PdfService.kt
+M app/src/main/java/com/silentpocket/app/vault/VaultRepository.kt
+M app/src/main/res/mipmap-anydpi/ic_launcher.xml
+M app/src/main/res/values-pl/strings.xml
+M app/src/main/res/values/strings.xml
+Gradle 9.5 wrapper and distribution matched: PASS

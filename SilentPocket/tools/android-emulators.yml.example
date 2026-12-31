@@ -1,0 +1,53 @@
+# Copy into .github/workflows/silentpocket-emulators.yml at repository root.
+# Supports SilentSuite/SilentPocket or an independent SilentPocket checkout.
+name: SilentPocket Android 13 and 15
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  device:
+    strategy:
+      fail-fast: false
+      matrix:
+        api: [33, 35]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 55
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Build test APKs and run on a dedicated AVD
+        env:
+          API: ${{ matrix.api }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [[ -d SilentPocket/app ]]; then cd SilentPocket; fi
+          test -f app/build.gradle.kts
+          export JAVA_HOME="$JAVA_HOME_21_X64"
+          export PATH="$JAVA_HOME/bin:$ANDROID_HOME/cmdline-tools/latest/bin:$ANDROID_HOME/platform-tools:$ANDROID_HOME/emulator:$PATH"
+          test -c /dev/kvm
+          sudo setfacl -m "u:$USER:rw" /dev/kvm
+          emulator -accel-check
+          image="system-images;android-$API;default;x86_64"
+          sdkmanager "platforms;android-37.0" "build-tools;36.0.0" "build-tools;37.0.0" "$image"
+          bash gradlew --no-daemon :app:assembleDebug :app:assembleDebugAndroidTest
+          avdmanager create avd -n "pocket$API" -k "$image" --device pixel_6 <<<no
+          emulator -avd "pocket$API" -port 5554 -accel on -no-window -no-audio -no-snapshot -no-boot-anim -gpu swiftshader >"$RUNNER_TEMP/emulator.log" 2>&1 &
+          pid=$!
+          trap 'kill "$pid" 2>/dev/null || true' EXIT
+          device=(adb -s emulator-5554)
+          timeout 240 adb -s emulator-5554 wait-for-device || { tail -50 "$RUNNER_TEMP/emulator.log"; exit 1; }
+          for n in {1..90}; do
+            kill -0 "$pid" || { tail -50 "$RUNNER_TEMP/emulator.log"; exit 1; }
+            if [[ $("${device[@]}" shell getprop sys.boot_completed | tr -d '\r') == 1 ]]; then break; fi
+            sleep 3
+          done
+          [[ $("${device[@]}" shell getprop sys.boot_completed | tr -d '\r') == 1 ]]
+          [[ $("${device[@]}" shell getprop ro.build.version.sdk | tr -d '\r') == "$API" ]]
+          for scale in window_animation_scale transition_animation_scale animator_duration_scale; do
+            "${device[@]}" shell settings put global "$scale" 0
+          done
+          "${device[@]}" shell input keyevent 82
+          bash tools/test_device.sh emulator-5554

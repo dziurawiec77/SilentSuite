@@ -1,0 +1,9 @@
+release • Android Lint • 0 fatal, 0 errors, 8 warnings, 0 informational
+Warning GradleDependency • gradle/libs.versions.toml 13 • A newer version of androidx.lifecycle:lifecycle-runtime-compose than 2.10.0 is available: 2.11.1
+Warning GradleDependency • gradle/libs.versions.toml 13 • A newer version of androidx.lifecycle:lifecycle-viewmodel-ktx than 2.10.0 is available: 2.11.1
+Warning GradleDependency • gradle/libs.versions.toml 14 • A newer version of androidx.navigation:navigation-compose than 2.9.8 is available: 2.10.2
+Warning NewerVersionAvailable • gradle/libs.versions.toml 4 • A newer version of org.jetbrains.kotlin.plugin.compose than 2.4.21 is available: 2.5.0
+Warning NewerVersionAvailable • gradle/libs.versions.toml 17 • A newer version of org.jetbrains.kotlinx:kotlinx-coroutines-android than 1.10.2 is available: 1.11.0
+Warning Typos • app/src/main/res/values/strings.xml 124 • Did you mean "beta!" instead of "beta1"?
+Warning Typos • app/src/main/res/values/strings.xml 308 • Did you mean "beta! " instead of "beta1 "?
+Warning UsableSpace • app/src/main/java/com/silentpocket/app/vault/VaultFiles.kt 97 • Consider also using `StorageManager#getAllocatableBytes` and `allocateBytes` which will consider clearable cached data

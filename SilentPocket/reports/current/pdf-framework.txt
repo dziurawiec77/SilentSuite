@@ -1,0 +1,5 @@
+30 Dec 2026 • Robolectric 4.18.1 • bare framework check • NATIVE graphics
+Object under test: android.graphics.pdf.PdfDocument, application class android.app.Application.
+The probe instantiated PdfDocument directly and checked the native handle before calling startPage with a new PageInfo (595 by 842, index 1). No application scan, storage or UI code ran. The probe always called close in finally.
+API 33 and API 35 both returned a zero native handle on construction and threw java.lang.IllegalStateException: document is closed! on the first startPage. A CloseGuard warning also appeared during collection of the unusable framework document.
+Coverage: scan input and preview tests run on the host. Final PDF writing, bytes and rendering require the device case VaultInstrumentedTest.offlineScanProducesTwoPdfPagesAndImagePreview.

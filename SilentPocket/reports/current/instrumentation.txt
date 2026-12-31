@@ -1,0 +1,15 @@
+Built debug target and instrumentation APKs • static checks only
+Both minimum API 33. Matching valid test signatures, different from release.
+Instrumentation runner androidx.test.runner.AndroidJUnitRunner targeting com.silentpocket.app.
+Android Build Tools 37.0.0 dexdump found the same 10 public no-argument void test
+methods as in the source with runtime JUnit annotations. This is a package check.
+exifOrientationAndDamagedPdfDoNotPreventNextPreview
+firstRunNotesLockThemesAndNavigation
+installedPackageDoesNotAskForNetworkOrAdvertisingPermissions
+largeImportCancellationCopyExportAndDamagedBlob
+migratesVersionOneWithoutRewritingNotes
+multiSelectIsAtomicAndTrashClearsAssociatedReminders
+offlineScanProducesTwoPdfPagesAndImagePreview
+portableRestoreWithNewKeystoreAndCancelledReplace
+protectedNotebookSurvivesNewKeysSessionAndDetectsDamage
+threeFailedAttemptsStartCredentialCooldown

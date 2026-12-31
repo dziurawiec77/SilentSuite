@@ -1,0 +1,8 @@
+APK v2 + v3 signature checks: PASS
+API 33 signature and certificate: PASS
+API 35 signature and certificate: PASS
+API 37 signature and certificate: PASS
+com.silentpocket.app 1.0.4-beta1 (7), SDK 33..target 37, permissions and manifest: PASS
+ZIP and ELF 16 KiB alignment (16 native files, 4 ABIs): PASS
+Signer SHA-256: 055e1113af8ee610172b6bf98733f2047672741a99bb15894ce79e2c1c5c0946
+APK SHA-256: 110068f8223523e7abb47c6984a0d52bbd4e9d214d9baeabc4661006e8049418

@@ -1,34 +1,35 @@
 # SilentSuite
 
-**Made by Maxi and Dżipiti Kapela**
+**Made by Maxi & Dżipiti Kapela**
 
-Rodzina niezależnych aplikacji na Androida, rozwijana hobbystycznie. Każda aplikacja ma własny kod, instrukcję budowania i niezależną historię wersji. Nie wymagamy konta użytkownika; SilentNews korzysta z sieci w celu pobierania kanałów, pozostałe opublikowane aplikacje działają lokalnie.
+A collection of independent, privacy-minded Android apps, developed as a hobby project. Each app has its own source code, build instructions, application ID, release history and signing key. No user account is required. SilentNews uses the network to retrieve feeds; the other apps are designed to work locally.
 
-## Aplikacje
+## Apps
 
-| Aplikacja | Wersja | Android | Opis |
+| App | Version | Android | Description |
 | --- | --- | --- | --- |
-| [SilentNote](SilentNote/) | 1.2.0 | 13+ | Lokalny szyfrowany notes z folderami, wyszukiwaniem i kopiami .snote. Oficjalna wersja. [Pobierz podpisany APK](https://github.com/dziurawiec77/SilentSuite/releases/tag/SilentNote-v1.2.0). |
-| [SilentMonitor](SilentMonitor/) | 1.0-alpha2 | 12+ | Lokalne informacje o urządzeniu, baterii i narzędzia diagnostyczne. Wydanie alfa po audycie. [Pobierz podpisany APK](https://github.com/dziurawiec77/SilentSuite/releases/tag/SilentMonitor-v1.0-alpha2). |
-| [SilentNews](SilentNews/) | 1.0-alpha2 | 12+ | Czytnik RSS/Atom, ręczne pobieranie, zakładki i przenośne listy OPML. Wydanie alfa po audycie. [Pobierz podpisany APK](https://github.com/dziurawiec77/SilentSuite/releases/tag/SilentNews-v1.0-alpha2). |
-| [SilentGallery](SilentGallery/) | 1.0-beta1 | 12+ | Prywatny szyfrowany schowek zdjęć, filmów, audio, plików TXT i notatek. Beta po audycie, podpisana kluczem wydawniczym. [Pobierz podpisany APK](https://github.com/dziurawiec77/SilentSuite/releases/tag/SilentGallery-v1.0-beta1). |
+| [SilentNote](SilentNote/) | 1.2.0 · stable | 13+ | Local encrypted notebook with folders, search and .snote backups. [Signed APK](https://github.com/dziurawiec77/SilentSuite/releases/tag/SilentNote-v1.2.0). |
+| [SilentMonitor](SilentMonitor/) | 1.0-alpha2 | 12+ | Local device information, battery and diagnostic tools. [Signed APK](https://github.com/dziurawiec77/SilentSuite/releases/tag/SilentMonitor-v1.0-alpha2). |
+| [SilentNews](SilentNews/) | 1.0-alpha2 | 12+ | RSS/Atom reader with manual refresh, bookmarks and portable OPML lists. [Signed APK](https://github.com/dziurawiec77/SilentSuite/releases/tag/SilentNews-v1.0-alpha2). |
+| [SilentGallery](SilentGallery/) | 1.0-beta1 | 12+ | Private encrypted vault for photos, videos, audio, text files and notes. [Signed APK](https://github.com/dziurawiec77/SilentSuite/releases/tag/SilentGallery-v1.0-beta1). |
+| [SilentPocket](SilentPocket/) | 1.0.4-beta1 | 13+ | Offline notebook and encrypted file vault with PIN/password protection, optional biometrics, PDF scans, reminders and portable encrypted backups. [Beta release](https://github.com/dziurawiec77/SilentSuite/releases/tag/SilentPocket-v1.0.4-beta1) · [Test report](SilentPocket/TEST_REPORT.md). |
 
-**[Wszystkie wydania (Releases)](https://github.com/dziurawiec77/SilentSuite/releases)**
+**[All releases](https://github.com/dziurawiec77/SilentSuite/releases)**
 
-Pobierz APK i zainstaluj. Klucz prywatny nie jest potrzebny na telefonie. Przy migracji z wersji testowej najpierw zabezpiecz dane; kolejne aktualizacje zachowują dane pod warunkiem zgodnego podpisu i identyfikatora oraz wyższego kodu wersji.
+## Installation and updates
 
-## Kolejne aplikacje
+Download the matching signed APK from Releases. You do not need a private signing key on your phone. Keep a verified backup before replacing a test installation. Android accepts in-place updates when the application ID and signing identity match and the version code increases. Earlier test builds may use different certificates: do not uninstall or clear an app containing your only copy of important data. Follow the individual migration instructions.
 
-- SilentPocket — odrębny notes i sejf; publikacja poza pierwszą partią. Nie włączono kodu ani APK.
+Alpha and beta builds are intended for testing. SilentPocket's signed beta started on both Android 13 and 15 emulators; the separate debug instrumentation suite passed 10/10 on each. See its test report for scope, retained logs and outstanding physical-device checks. Automated checks are not a guarantee of security or compatibility on every phone.
 
-## Wydania, bezpieczeństwo i licencje
+## Privacy, licensing and development
 
-Każda aplikacja ma własny identyfikator i niezależny klucz wydawniczy. Repozytorium zawiera kod, nie klucze prywatne ani hasła. Pierwsze wydania podpisane docelowym kluczem mogą wymagać migracji z wcześniejszych testowych instalacji. Przed zmianą instalacji sprawdź kopię danych.
+Publisher keys, passwords and other signing credentials are kept outside the public repository. Every app is an independent Gradle project. Follow its README to build and test it. SilentNote's nested workflow files are templates from its previous repository; GitHub Actions does not run them automatically from that directory. Workflows require review and path adjustments before activation. No signing secrets are configured in GitHub.
 
-Przed dystrybucją instalatorów zbuduj i przetestuj każdą aplikację, zweryfikuj podpis i zwiększ versionCode w przyszłych wydaniach. Testy automatyczne nie zastępują prób na telefonie.
+Third-party libraries retain their own licenses. The authors have not yet selected a common license for their original code; public source access does not itself grant an open-source license.
 
-Biblioteki zachowują własne warunki licencyjne. Właściciel nie ustalił jeszcze wspólnej licencji własnego kodu; publiczny dostęp do źródeł nie oznacza nadania licencji open source.
+## Po polsku
 
-## Organizacja projektu
+SilentSuite to rodzina niezależnych aplikacji na Androida, rozwijana hobbystycznie z naciskiem na prywatność. Każda ma własny kod, instrukcję budowania i klucz wydawniczy. Nie wymagamy konta użytkownika; SilentNews pobiera kanały z internetu, pozostałe aplikacje działają lokalnie.
 
-Każdy folder jest samodzielny. Instrukcje są w README.md aplikacji. Workflow SilentNote przechowywane w jego katalogu są szablonami z odrębnego repozytorium; GitHub Actions nie uruchomi ich automatycznie w monorepo. Przed włączeniem należy dostosować ścieżki oraz ochronę gałęzi. Nie skonfigurowano sekretów GitHub.
+Podpisane instalatory znajdują się w [Releases](https://github.com/dziurawiec77/SilentSuite/releases). Przed zmianą instalacji sprawdź kopię danych. Wersje alfa i beta służą do prób. SilentPocket jest przeznaczony dla Androida 13+, z priorytetem Androida 13 i 15; szczegóły testów i bezpiecznej migracji znajdują się w [dokumentacji aplikacji](SilentPocket/).

@@ -1,0 +1,9 @@
+Synthetic test data only. No user vault or publisher credentials.
+Origin: SilentPocket-1.0.3-source.zip, SHA-256 8a77c3387a9f25c4eb41ae053d86ae1d14b634cc60ac2c68907062053e58ad80
+72 original production files matched app/src/main in the source archive byte for byte.
+Gradle testDebugUnitTest: 1.0.3 AndroidCompatibilityTest.backupRejectsWrongPasswordAndRestoresNoteAndFile on Robolectric API 33 and 35: 2/2 PASS.
+The test was adapted to supply fixed sample contents and write the verified backup stream to a fixture file. The app code was unchanged.
+Beta test restorePreviousReleaseAcrossApis consumes these in the other API with a fresh session key.
+
+20bfccf55980b9343977107ab98e976458178e8d397f013c7ec089bc33256578  sample-103-33.bin
+b48485ee6db403c0a1046db8b054ddd1a15f92f5a034447c2a0bd6a7a8197f8f  sample-103-35.bin
