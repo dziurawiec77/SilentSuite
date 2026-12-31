@@ -1,0 +1,25 @@
+name: Publish signed SilentPocket beta 1
+on:
+  push:
+    branches: [release-silentpocket-beta1]
+    paths: ['release-assets/**']
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Reassemble, verify and publish original audited assets
+        env:
+          GH_TOKEN: ${{ github.token }}
+        working-directory: release-assets
+        run: |
+          set -euo pipefail
+          cat apk.part.* > SilentPocket-1.0.4-beta1-release.apk
+          cat source.part.* > SilentPocket-1.0.4-beta1-source.zip
+          sha256sum -c SilentPocket-1.0.4-beta1-SHA256SUMS.txt
+          gh release create SilentPocket-v1.0.4-beta1 SilentPocket-1.0.4-beta1-release.apk SilentPocket-1.0.4-beta1-source.zip SilentPocket-1.0.4-beta1-SHA256SUMS.txt --title "SilentPocket 1.0.4-beta1" --notes-file SilentPocket.md --target e15027118c89e7c03546e1a82819732fe56c027f --prerelease --latest=false
+          gh release view SilentPocket-v1.0.4-beta1 --json url,isPrerelease,assets

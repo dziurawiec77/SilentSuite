@@ -1,0 +1,2 @@
+110068f8223523e7abb47c6984a0d52bbd4e9d214d9baeabc4661006e8049418  SilentPocket-1.0.4-beta1-release.apk
+bcb6613161d28ce83705857738ceec7a1538fdf0da2d366d10e52aeae5fd2fa7  SilentPocket-1.0.4-beta1-source.zip
